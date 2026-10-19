@@ -1,0 +1,177 @@
+using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class ItemParent : MonoBehaviour
+{
+    [SerializeField] private ItemChild _itemChild;
+    [SerializeField] private Footprint _footprint;
+
+    public ItemData _itemData; // leaving this public for now so that copying this object includes this field
+
+    public void Init(ItemData _data)
+    {
+        _itemData = _data;
+    }
+
+    // [ContextMenu("Rotate clockwise")]
+    // public void RotateTest()
+    // {
+    //     Rotate(true);
+    // }
+
+    // Rotates 90 degrees
+    public void Rotate(bool clockwise)
+    {
+        int rotation = clockwise ? 90 : -90;
+        if (_itemData.GetLengthX() == _itemData.GetLengthZ())
+        {
+            // Just rotate child item
+            _itemChild.transform.Rotate(Vector3.up, rotation);
+        }
+        else
+        {
+            PlatformManager.Instance.RemoveItemFromGrid(this);
+            transform.position += GetRotatedGridPoint(clockwise);
+            transform.Rotate(Vector3.up, rotation);
+            PlatformManager.Instance.AddItemToGrid(transform.position, this);
+        }
+    }
+
+    private Vector3 GetRotatedGridPoint(bool clockwise)
+    {
+        float currentRotation = transform.rotation.eulerAngles.y;
+        if (currentRotation == 0)
+        {
+            return clockwise ? Vector3.forward : Vector3.right;
+        }
+        else if (currentRotation == 90)
+        {
+            return clockwise ? Vector3.right : Vector3.back;
+
+        }
+        else if (currentRotation == 180)
+        {
+            return clockwise ? Vector3.back : Vector3.left;
+
+        }
+        else if (currentRotation == 270 || currentRotation == -90)
+        {
+            return clockwise ? Vector3.left : Vector3.forward;
+        }
+        else
+        {
+            return Vector3.zero;
+        }
+    }
+
+    public List<Vector3> GetGridPositionsOccupiedByObject(Vector3 pos)
+    {
+        List<Vector3> result = new();
+        if (GetItemData().CanOverlap)
+        {
+            // return empty because this object doesn't take up any space
+            return result;
+        }
+
+        float currentRotation = transform.rotation.eulerAngles.y;
+        int lengthX = GetItemData().GetLengthX();
+        int lengthZ = GetItemData().GetLengthZ();
+
+        if (currentRotation == 0)
+        {
+            // Then pos is bottom left corner of item
+            for (int i = 0; i < lengthX; i++)
+            {
+                for (int j = 0; j < lengthZ; j++)
+                {
+                    result.Add(pos + new Vector3(i, 0, j));
+                }
+            }
+        }
+        else
+        {
+            // Then item is LengthX x 1
+            for (int i = 0; i < lengthX; i++)
+            {
+                if (GetItemData().IsArch && i != 0 && i != lengthX - 1)
+                {
+                    continue;
+                }
+
+                if (currentRotation == 90)
+                {
+                    result.Add(pos - new Vector3(0, 0, i + 1));
+                }
+                else if (currentRotation == 180)
+                {
+                    result.Add(pos + new Vector3(-i - 1, 0, -1));
+                }
+                else if (currentRotation == -90 || currentRotation == 270)
+                {
+                    result.Add(pos + new Vector3(-1, 0, i));
+                }
+                else
+                {
+                    Debug.LogError($"Whoops that's not right. {name} has invalid rotation of {currentRotation}");
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public void SelectItem()
+    {
+        SetFootprintVisibility(true);
+        UIManager.Instance.OpenSelectedItemView(this);
+    }
+
+    public void DeselectItem()
+    {
+        SetFootprintVisibility(false);
+    }
+
+    public void OnSetPlacement()
+    {
+        SetFootprintVisibility(false);
+        PlatformManager.Instance.AddItemToGrid(transform.position, this);
+    }
+
+    // Called when an already placed item is getting moved
+    public void PrepareToMoveItem()
+    {
+        PlatformManager.Instance.RemoveItemFromGrid(this);
+    }
+
+    private void SetFootprintVisibility(bool isOn)
+    {
+        _footprint.gameObject.SetActive(isOn);
+    }
+
+    #region Getters Setters
+    public ItemData GetItemData()
+    {
+        return _itemData;
+    }
+
+    public void DeleteFromGarden()
+    {
+        PlatformManager.Instance.RemoveItemFromGrid(this);
+        DeselectItem();
+        Destroy(gameObject);
+    }
+
+    internal void SetFootprintMaterial(Material material)
+    {
+        _footprint.SetMaterial(material);
+    }
+
+
+
+
+    #endregion
+
+
+}

@@ -1,0 +1,33 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "ItemData", menuName = "Scriptable Objects/ItemData")]
+public class ItemData : ScriptableObject
+{
+    public string DisplayName; // Name shown in game
+    public string ItemID;
+    public int LengthX; // longest side is always X
+    public int LengthZ;
+    public GameObject ItemPrefab;
+    public bool CanOverlap; // true if this object can share grid space with other items.
+    public bool IsArch; // Arches only occupy their first and last square 
+
+    public Vector3 GetLocalRotationAxis()
+    {
+        if (LengthX == LengthZ)
+        {
+            return new Vector3(LengthX / 2f, 0, LengthX / 2f);
+        }
+
+        return new Vector3(.5f, 0, .5f);
+    }
+
+    public int GetLengthX()
+    {
+        return LengthX;
+    }
+
+    public int GetLengthZ()
+    {
+        return LengthZ;
+    }
+}
