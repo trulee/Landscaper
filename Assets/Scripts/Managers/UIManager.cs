@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class UIManager : MonoBehaviour
@@ -5,6 +6,10 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance { get; private set; }
 
     [SerializeField] private SelectedItemMenu _selectedItemMenu;
+    [SerializeField] private TMP_Text _gameModeText;
+    [SerializeField] private TMP_Text _levelCountText;
+    [SerializeField] private GameObject _nextLevelButton;
+
     void Awake()
     {
         // Enforce the Singleton rule: there can only ever be ONE TimeManager
@@ -19,6 +24,14 @@ public class UIManager : MonoBehaviour
     public void OpenSelectedItemView(ItemParent item)
     {
         _selectedItemMenu.SetSelectedItem(item);
+    }
+
+    public void SetLevelData(LevelMode mode, LevelData levelData)
+    {
+        _gameModeText.text = mode.ToString();
+        _levelCountText.text = levelData.LevelCount.ToString();
+        _levelCountText.gameObject.SetActive(levelData.LevelCount > 0);
+        _nextLevelButton.SetActive(mode == LevelMode.Campaign);
     }
 
 }

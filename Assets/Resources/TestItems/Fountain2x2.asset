@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32691d6fb1f0541d39371534536f6158, type: 3}
   m_Name: Fountain2x2
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  DisplayName: 
-  ItemID: 
-  LengthX: 0
-  LengthZ: 0
-  ItemPrefab: {fileID: 0}
+  DisplayName: Fountain
+  ItemID: fountain
+  LengthX: 2
+  LengthZ: 2
+  ItemPrefab: {fileID: 1925729217242510109, guid: d80efc670c2fd4d24977c7554489b437, type: 3}
   CanOverlap: 0
   IsArch: 0

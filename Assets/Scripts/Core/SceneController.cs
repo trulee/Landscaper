@@ -8,4 +8,5 @@ public class NextScene : MonoBehaviour
         SceneManager.LoadScene(sceneName);
 
     }
+
 }

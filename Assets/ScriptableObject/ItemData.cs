@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ItemData", menuName = "Scriptable Objects/ItemData")]
@@ -10,6 +11,8 @@ public class ItemData : ScriptableObject
     public GameObject ItemPrefab;
     public bool CanOverlap; // true if this object can share grid space with other items.
     public bool IsArch; // Arches only occupy their first and last square 
+    public List<Climate> SafeClimates;
+    public List<Style> Styles;
 
     public Vector3 GetLocalRotationAxis()
     {
@@ -29,5 +32,15 @@ public class ItemData : ScriptableObject
     public int GetLengthZ()
     {
         return LengthZ;
+    }
+
+    public bool IsStyle(Style s)
+    {
+        return Styles.Contains(s);
+    }
+
+    public bool FitsClimate(Climate c)
+    {
+        return SafeClimates.Contains(c);
     }
 }

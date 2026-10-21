@@ -1,0 +1,41 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+
+[CreateAssetMenu(fileName = "LevelData", menuName = "Scriptable Objects/LevelData")]
+public class LevelData : ScriptableObject
+{
+    public string CustomName; // Player can save and name sandbox creations and journal levels
+    public int LengthX;
+    public int LengthZ;
+    public int LevelCount; // 0 if sandbox mode.
+    public LevelSettingData levelSettings; // saved settings from if the level was completed before 
+    public List<ItemSaveData> Items;
+    public Climate LevelClimate;
+    public List<Style> LevelStyles;
+    // public List<LevelGoalBase> Goals;
+
+    public void InitSandboxLevelData()
+    {
+        LengthX = 20;
+        LengthZ = 20;
+        LevelCount = 0;
+        Items = new();
+        // Goals = new();
+        CustomName = "";
+        levelSettings = new LevelSettingData();
+    }
+
+    // Randomize new valid level
+    public void GenerateCampaignLevelData(int levelCount)
+    {
+        LengthX = 20;
+        LengthZ = 20;
+        LevelCount = levelCount;
+        Items = new();
+        // Goals = new();
+        CustomName = "";
+        levelSettings = new LevelSettingData();
+    }
+}

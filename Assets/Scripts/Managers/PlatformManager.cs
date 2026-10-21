@@ -13,18 +13,13 @@ public class PlatformManager : MonoBehaviour
 
     void Awake()
     {
-        // Enforce the Singleton rule: there can only ever be ONE TimeManager
+        // Singleton 
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
         Instance = this;
-    }
-
-    void Start()
-    {
-
     }
 
     [ContextMenu("Print grid")]
