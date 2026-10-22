@@ -1213,6 +1213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   LevelData: {fileID: 0}
   AllLevels: {fileID: 11400000, guid: 924d77db8b60e495fa4d769bf68faa4f, type: 2}
+  SavedCreations: []
 --- !u!82 &1872906445
 AudioSource:
   m_ObjectHideFlags: 0

@@ -20,6 +20,7 @@ public class PlatformManager : MonoBehaviour
             return;
         }
         Instance = this;
+        Debug.Log("PlatformManager Awake");
     }
 
     [ContextMenu("Print grid")]

@@ -19,6 +19,7 @@ public class PlacementManager : MonoBehaviour
     [SerializeField] private Material _previewMaterial;
     [SerializeField] private Material _previewMaterialInvalid;
 
+    [SerializeField] private GameObject _itemContainer;
 
     public Grid _grid;
     private float _rotation_speed = 1.5f;
@@ -70,11 +71,19 @@ public class PlacementManager : MonoBehaviour
         IsActive = false;
     }
 
+    public ItemParent CreateNewObject(ItemData itemData)
+    {
+        GameObject obj = Instantiate(itemData.ItemPrefab, Vector3.zero, Quaternion.identity, _itemContainer.transform);
+        ItemParent itemParent = obj.GetComponent<ItemParent>();
+        itemParent.Init(itemData);
+
+        return itemParent;
+    }
     private void CreatePreviewItem()
     {
         // Create preview object
-        _currentPreviewObject = Instantiate(_selectedData.ItemPrefab, Vector3.zero, Quaternion.identity);
-        _currentPreviewObject.GetComponent<ItemParent>().Init(_selectedData);
+
+        _currentPreviewObject = CreateNewObject(_selectedData).gameObject;
         // List<NavMeshObstacle> nmChildren = _currentPreviewObject.GetComponentsInChildren<NavMeshObstacle>().ToList();
         // List<Renderer> renderers = _currentPreviewObject.GetComponentsInChildren<Renderer>().ToList();
         // foreach (NavMeshObstacle child in nmChildren)
@@ -209,5 +218,10 @@ public class PlacementManager : MonoBehaviour
         // {
         //     p.SetUpPostPlacement();
         // }
+    }
+
+    public GameObject GetItemContainer()
+    {
+        return _itemContainer;
     }
 }

@@ -46,8 +46,7 @@ public class SelectedItemMenu : MonoBehaviour
 
     public void OnClickCopyItem()
     {
-        ItemParent copy = Instantiate(_selectedItem.GetItemData().ItemPrefab).GetComponent<ItemParent>();
-        copy.Init(_selectedItem.GetItemData());
+        ItemParent copy = PlacementManager.Instance.CreateNewObject(_selectedItem.GetItemData());
         SetSelectedItem(copy);
         OnClickMoveObject(); // Go straight to move mode for the new copy
     }

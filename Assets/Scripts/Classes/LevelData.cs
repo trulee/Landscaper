@@ -38,4 +38,20 @@ public class LevelData : ScriptableObject
         CustomName = "";
         levelSettings = new LevelSettingData();
     }
+
+    // Doesn't copy items
+    public LevelData GenDeepCopy()
+    {
+        LevelData copy = (LevelData)CreateInstance("LevelData");
+        copy.CustomName = CustomName;
+        copy.LengthX = LengthX;
+        copy.LengthZ = LengthZ;
+        copy.LevelCount = LevelCount;
+
+        copy.levelSettings = levelSettings;
+        copy.LevelClimate = LevelClimate;
+        copy.LevelStyles = LevelStyles;
+
+        return copy;
+    }
 }

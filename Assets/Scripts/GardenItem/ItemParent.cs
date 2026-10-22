@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ItemParent : MonoBehaviour
@@ -15,11 +13,6 @@ public class ItemParent : MonoBehaviour
         _itemData = _data;
     }
 
-    // [ContextMenu("Rotate clockwise")]
-    // public void RotateTest()
-    // {
-    //     Rotate(true);
-    // }
 
     // Rotates 90 degrees
     public void Rotate(bool clockwise)
@@ -36,6 +29,32 @@ public class ItemParent : MonoBehaviour
             transform.position += GetRotatedGridPoint(clockwise);
             transform.Rotate(Vector3.up, rotation);
             PlatformManager.Instance.AddItemToGrid(transform.position, this);
+        }
+    }
+
+    public void SetRotation(float rotation)
+    {
+        if (_itemData.GetLengthX() == _itemData.GetLengthZ())
+        {
+            // Use child rotation for square items
+            _itemChild.transform.Rotate(Vector3.up, rotation);
+        }
+        else
+        {
+            transform.Rotate(Vector3.up, rotation);
+        }
+    }
+
+    public float GetRotation()
+    {
+        if (_itemData.GetLengthX() == _itemData.GetLengthZ())
+        {
+            // Use child rotation for square items
+            return _itemChild.transform.rotation.eulerAngles.y;
+        }
+        else
+        {
+            return transform.rotation.eulerAngles.y;
         }
     }
 

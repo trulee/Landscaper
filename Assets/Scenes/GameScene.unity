@@ -1591,6 +1591,7 @@ MonoBehaviour:
     m_Bits: 0
   _previewMaterial: {fileID: 2100000, guid: 91d0ec26378af48e083387c78a899996, type: 2}
   _previewMaterialInvalid: {fileID: 2100000, guid: f55fc0c8870bc44f1b2c272d4cc542f3, type: 2}
+  _itemContainer: {fileID: 2062956314}
   _grid: {fileID: 1634021666}
 --- !u!4 &368638159
 Transform:
@@ -1651,12 +1652,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 141a6f39b2fd94ca1a63192b373f6a43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelBuilder
-  _levelData:
-    CustomName: 
-    LengthX: 0
-    LengthZ: 0
-    LevelCount: 0
-    Items: []
+  _levelData: {fileID: 0}
+  _itemContainer: {fileID: 2062956314}
+  VisibleGridToggle: {fileID: 1254678618}
 --- !u!43 &385512490
 Mesh:
   m_ObjectHideFlags: 0
@@ -4966,6 +4964,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 88371857}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2062956314
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2062956315}
+  m_Layer: 0
+  m_Name: ItemContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2062956315
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2062956314}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2106688034
 GameObject:
   m_ObjectHideFlags: 0
@@ -6417,3 +6446,4 @@ SceneRoots:
   - {fileID: 7940422305593902725}
   - {fileID: 7798658836768731396}
   - {fileID: 622068884}
+  - {fileID: 2062956315}

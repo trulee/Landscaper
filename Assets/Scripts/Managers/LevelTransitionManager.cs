@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,6 +11,7 @@ public class LevelTransitionManager : MonoBehaviour
     public LevelMode LevelMode { get; private set; }
     public LevelData LevelData;
     public LevelDesignDatabase AllLevels;
+    public List<LevelData> SavedCreations;
 
     private void Awake()
     {
@@ -46,6 +48,19 @@ public class LevelTransitionManager : MonoBehaviour
         LoadNewGameScene();
     }
 
+    [ContextMenu("LoadSavedCreation")]
+    public void TESTOnClickLoadLastSavedCreation()
+    {
+        if (SavedCreations.Count == 0)
+        {
+            return;
+        }
+
+        LevelMode = LevelMode.Journal;
+        LevelData = SavedCreations.Last();
+        LoadNewGameScene();
+    }
+
     // Progress to next level in campaign mode
     public void OnClickNextLevel()
     {
@@ -61,10 +76,16 @@ public class LevelTransitionManager : MonoBehaviour
         LoadNewGameScene();
     }
 
+    public void AddSavedCreation(LevelData saveData)
+    {
+        SavedCreations.Add(saveData);
+    }
+
     private void LoadNewGameScene()
     {
         SceneManager.LoadScene("GameScene");
     }
+
 
 }
 
