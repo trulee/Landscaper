@@ -61,6 +61,13 @@ public class LevelTransitionManager : MonoBehaviour
         LoadNewGameScene();
     }
 
+    public void LoadJournalEntry(LevelData data)
+    {
+        LevelMode = LevelMode.Journal;
+        LevelData = data;
+        LoadNewGameScene();
+    }
+
     // Progress to next level in campaign mode
     public void OnClickNextLevel()
     {
@@ -79,6 +86,11 @@ public class LevelTransitionManager : MonoBehaviour
     public void AddSavedCreation(LevelData saveData)
     {
         SavedCreations.Add(saveData);
+    }
+
+    public List<LevelData> GetSavedCreations()
+    {
+        return SavedCreations;
     }
 
     private void LoadNewGameScene()

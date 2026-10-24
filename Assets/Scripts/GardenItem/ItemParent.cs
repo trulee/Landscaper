@@ -8,9 +8,11 @@ public class ItemParent : MonoBehaviour
 
     public ItemData _itemData; // leaving this public for now so that copying this object includes this field
 
+    // Called when the item in created 
     public void Init(ItemData _data)
     {
         _itemData = _data;
+        _itemChild.SetMesh(_data.mesh);
     }
 
 
@@ -103,6 +105,11 @@ public class ItemParent : MonoBehaviour
             // Then pos is bottom left corner of item
             for (int i = 0; i < lengthX; i++)
             {
+                if (GetItemData().IsArch && i != 0 && i != lengthX - 1)
+                {
+                    continue;
+                }
+
                 for (int j = 0; j < lengthZ; j++)
                 {
                     result.Add(pos + new Vector3(i, 0, j));
@@ -144,12 +151,15 @@ public class ItemParent : MonoBehaviour
     public void SelectItem()
     {
         SetFootprintVisibility(true);
+        _footprint.ShowAsValid();
+        PrepareToMoveItem();
         UIManager.Instance.OpenSelectedItemView(this);
     }
 
     public void DeselectItem()
     {
-        SetFootprintVisibility(false);
+
+        OnSetPlacement();
     }
 
     public void OnSetPlacement()
@@ -178,13 +188,19 @@ public class ItemParent : MonoBehaviour
     public void DeleteFromGarden()
     {
         PlatformManager.Instance.RemoveItemFromGrid(this);
-        DeselectItem();
         Destroy(gameObject);
     }
 
-    internal void SetFootprintMaterial(Material material)
+    internal void SetFootprintMaterial(bool isValid)
     {
-        _footprint.SetMaterial(material);
+        if (isValid)
+        {
+            _footprint.ShowAsValid();
+        }
+        else
+        {
+            _footprint.ShowAsInvalid();
+        }
     }
 
 

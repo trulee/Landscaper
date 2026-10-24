@@ -20,20 +20,19 @@ public class LevelBuilder : MonoBehaviour
         {
             _levelData = (LevelData)ScriptableObject.CreateInstance("LevelData");
             _levelData.InitSandboxLevelData();
-            UIManager.Instance.SetLevelData(LevelMode.Sandbox, _levelData);
-
-            return;
         }
-        _levelData = m.LevelData;
+        else
+        {
+            _levelData = m.LevelData;
+        }
 
         _itemDatabase = new();
         _itemDatabase.Initialize();
 
-        Debug.Log("Loading items");
-        LoadSavedItems(); // load the items
-        // TODO generate the item map, set up atmosphere settings, generate the level goals ui, 
-
-        UIManager.Instance.SetLevelData(m.LevelMode, _levelData); // UI set up
+        // Set up the scene
+        LoadSavedItems(); // load the items first!
+        UIManager.Instance.SetLevelData(m?.LevelMode ?? LevelMode.Sandbox, _levelData); // UI set up
+        PlatformManager.Instance.SetUpLevel(_levelData);
 
     }
 

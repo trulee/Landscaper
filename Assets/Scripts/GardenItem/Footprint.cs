@@ -7,4 +7,15 @@ public class Footprint : MonoBehaviour
     {
         meshRenderer.material = m;
     }
+
+    public void ShowAsValid()
+    {
+        SetMaterial(UIManager.Instance.PreviewMaterialValid);
+    }
+
+    public void ShowAsInvalid()
+    {
+        SetMaterial(UIManager.Instance.PreviewMaterialInvalid);
+
+    }
 }

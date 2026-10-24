@@ -17,4 +17,8 @@ MonoBehaviour:
   LengthX: 2
   LengthZ: 1
   ItemPrefab: {fileID: 4136194457410758397, guid: 0a856a7a52f6a4d55a423395e5dcb198, type: 3}
+  mesh: {fileID: 0}
   CanOverlap: 0
+  IsArch: 0
+  SafeClimates: 
+  Styles: 

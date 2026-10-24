@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
@@ -9,6 +10,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text _gameModeText;
     [SerializeField] private TMP_Text _levelCountText;
     [SerializeField] private GameObject _nextLevelButton;
+    [SerializeField] private Toggle _gridToggle;
+
+    public Material PreviewMaterialValid;
+    public Material PreviewMaterialInvalid;
 
     void Awake()
     {
@@ -32,6 +37,10 @@ public class UIManager : MonoBehaviour
         _levelCountText.text = levelData.LevelCount.ToString();
         _levelCountText.gameObject.SetActive(levelData.LevelCount > 0);
         _nextLevelButton.SetActive(mode == LevelMode.Campaign);
+        if (levelData.levelSettings.GridOn != _gridToggle.isOn) { _gridToggle.isOn = !_gridToggle.isOn; }
+
     }
+
+
 
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.ProBuilder;
 
 public class PlatformManager : MonoBehaviour
 {
@@ -9,7 +10,11 @@ public class PlatformManager : MonoBehaviour
     [SerializeField] private int LengthX;
     [SerializeField] private int LengthY;
     [SerializeField] private GameObject _visibleGrid;
-    [SerializeField] public Dictionary<Vector3, GridData> gridState = new(); // Stores occupied blocks of the grid
+    [SerializeField] private GameObject _cameraFocus;
+    [SerializeField] private PolyShape _platform;
+    private LevelData _levelData;
+
+    public Dictionary<Vector3, GridData> gridState = new(); // Stores occupied blocks of the grid
 
     void Awake()
     {
@@ -20,13 +25,35 @@ public class PlatformManager : MonoBehaviour
             return;
         }
         Instance = this;
-        Debug.Log("PlatformManager Awake");
+    }
+
+    public void SetUpLevel(LevelData levelData)
+    {
+        _levelData = levelData;
+        SetGridVisibility(levelData.levelSettings.GridOn);
+        Vector3 center = new(levelData.LengthX / 2f, 0, levelData.LengthZ / 2f);
+
+        _cameraFocus.transform.position = center + new Vector3(0, 0.3f, 0);
+        _visibleGrid.transform.position = center + new Vector3(0, 0.1f, 0);
+
+        _platform.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f); // default scale is 10x10 grid
+        _visibleGrid.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f);
+
     }
 
     [ContextMenu("Print grid")]
     public void CustomPrintGrid()
     {
         foreach (Vector3 pos in gridState.Keys)
+        {
+            Debug.Log(pos);
+        }
+    }
+
+    [ContextMenu("Print platform points")]
+    public void PrintPolyShape()
+    {
+        foreach (Vector3 pos in _platform.controlPoints)
         {
             Debug.Log(pos);
         }
@@ -39,7 +66,16 @@ public class PlatformManager : MonoBehaviour
 
     public bool IsPositionAvailable(Vector3 pos, ItemParent itemParent)
     {
-        return !itemParent.GetGridPositionsOccupiedByObject(pos).Any(position => gridState.ContainsKey(position));
+        List<Vector3> takenSpots = itemParent.GetGridPositionsOccupiedByObject(pos);
+
+        return !takenSpots.Any(
+            position =>
+                position.x >= _levelData.LengthX ||
+                position.z >= _levelData.LengthZ ||
+                position.x < 0 ||
+                position.z < 0 ||
+                gridState.ContainsKey(position)
+            );
     }
 
     public void AddItemToGrid(Vector3 pos, ItemParent itemParent)

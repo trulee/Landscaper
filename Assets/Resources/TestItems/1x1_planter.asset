@@ -10,12 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32691d6fb1f0541d39371534536f6158, type: 3}
-  m_Name: Fountain2x2
+  m_Name: 1x1_planter
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  DisplayName: Fountain
-  ItemID: fountain
-  LengthX: 2
-  LengthZ: 2
-  ItemPrefab: {fileID: 1925729217242510109, guid: d80efc670c2fd4d24977c7554489b437, type: 3}
+  DisplayName: Small
+  ItemID: planterTR
+  LengthX: 1
+  LengthZ: 1
+  ItemPrefab: {fileID: 7345242611765724371, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
+  mesh: {fileID: -2124705421725058983, guid: 37a365bbdebbc456e9f46abd63e872e9, type: 3}
   CanOverlap: 0
   IsArch: 0
+  SafeClimates: 
+  Styles: 

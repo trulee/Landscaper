@@ -16,8 +16,6 @@ public class PlacementManager : MonoBehaviour
     private bool _isInventoryPlacement;
     [SerializeField] private LayerMask layerMask; // Terrain. Use to find the point on the terrain that the mouse is pointing to.
     [SerializeField] private LayerMask _placementBlockers; // Layers that block placement (buildings, items, etc.)
-    [SerializeField] private Material _previewMaterial;
-    [SerializeField] private Material _previewMaterialInvalid;
 
     [SerializeField] private GameObject _itemContainer;
 
@@ -71,6 +69,7 @@ public class PlacementManager : MonoBehaviour
         IsActive = false;
     }
 
+    // Helper that ALL item instantiation should go through.
     public ItemParent CreateNewObject(ItemData itemData)
     {
         GameObject obj = Instantiate(itemData.ItemPrefab, Vector3.zero, Quaternion.identity, _itemContainer.transform);
@@ -104,7 +103,7 @@ public class PlacementManager : MonoBehaviour
 
     private void UpdatePreviewMaterial(bool isValid)
     {
-        _currentPreviewObject.GetComponent<ItemParent>().SetFootprintMaterial(isValid ? _previewMaterial : _previewMaterialInvalid);
+        _currentPreviewObject.GetComponent<ItemParent>().SetFootprintMaterial(isValid);
         // if (_currentPlacementValid == isValid) return;
 
         // _currentPlacementValid = isValid;
@@ -128,7 +127,8 @@ public class PlacementManager : MonoBehaviour
             if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
             {
                 Vector3 gridPoint = _grid.GetCellCenterWorld(_grid.WorldToCell(hit.point)) - offsetFromCenter;
-                // gridPoint.Scale(new Vector3(1, 0, 1)); // Setting y = 0 to match terrain. Need different logic later when I want to place items on other items
+                if (gridPoint.y < 0) { gridPoint.Scale(new Vector3(1, 0, 1)); }
+
                 // Move the preview object to the hit point
                 bool isValid = false;
                 if (_currentPreviewObject != null)
