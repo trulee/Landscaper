@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32691d6fb1f0541d39371534536f6158, type: 3}
   m_Name: 1x1_planter
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  DisplayName: Small
+  DisplayName: Planter
   ItemID: planterTR
   LengthX: 1
   LengthZ: 1

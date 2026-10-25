@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: LevelData 1
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   CustomName: 
-  LengthX: 10
-  LengthZ: 10
+  LengthX: 20
+  LengthZ: 20
   LevelCount: 1
   levelSettings:
-    GridOn: 0
+    GridOn: 1
   Items: []
   LevelClimate: 0
   LevelStyles: 00000000

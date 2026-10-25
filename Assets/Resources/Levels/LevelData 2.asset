@@ -17,7 +17,7 @@ MonoBehaviour:
   LengthZ: 10
   LevelCount: 2
   levelSettings:
-    GridOn: 0
+    GridOn: 1
   Items: []
   LevelClimate: 0
   LevelStyles: 01000000

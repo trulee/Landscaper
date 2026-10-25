@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32691d6fb1f0541d39371534536f6158, type: 3}
   m_Name: 2x2_squareFountain
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  DisplayName: 
-  ItemID: 
-  LengthX: 0
-  LengthZ: 0
-  ItemPrefab: {fileID: 0}
-  mesh: {fileID: 0}
+  DisplayName: Square Fountain
+  ItemID: squareFountainTR
+  LengthX: 2
+  LengthZ: 2
+  ItemPrefab: {fileID: 3662615796418515509, guid: ca933d65edf3c449e9cbccca74c242e6, type: 3}
+  mesh: {fileID: -7545831556655825222, guid: 5babea6d4f73b4a509ad801cae4ea8e8, type: 3}
   CanOverlap: 0
   IsArch: 0
   SafeClimates: 

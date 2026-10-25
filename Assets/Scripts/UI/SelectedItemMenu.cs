@@ -4,6 +4,11 @@ using UnityEngine.InputSystem;
 public class SelectedItemMenu : MonoBehaviour
 {
     public ItemParent _selectedItem;
+    private Vector3 _worldPosition = Vector3.zero;
+    void Update()
+    {
+        transform.position = Camera.main.WorldToScreenPoint(_worldPosition);
+    }
 
     public void SetSelectedItem(ItemParent item)
     {
@@ -14,9 +19,9 @@ public class SelectedItemMenu : MonoBehaviour
         }
         else
         {
-            SetPosition();
-            gameObject.SetActive(true);
+            _worldPosition = item.gameObject.transform.position;
             _selectedItem = item;
+            gameObject.SetActive(true);
         }
     }
 
@@ -51,11 +56,16 @@ public class SelectedItemMenu : MonoBehaviour
         OnClickMoveObject(); // Go straight to move mode for the new copy
     }
 
-    private void SetPosition()
+    private void SetPosition(Vector3 targetTransform)
     {
-        Vector2 mousePosition = Mouse.current.position.ReadValue();
-        Vector2 offset = new Vector2(100, 100);
-        transform.position = mousePosition + offset;
+        // Get the 3D world position of an object
+        Vector3 worldPos = targetTransform;
+
+        // Convert to pixel coordinates on the screen
+        // Vector2 mousePosition = Mouse.current.position.ReadValue();
+        // Vector2 offset = new Vector2(100, 100);
+        transform.position = Camera.main.WorldToScreenPoint(worldPos);
+        _worldPosition = Camera.main.WorldToScreenPoint(worldPos);
     }
 
 }

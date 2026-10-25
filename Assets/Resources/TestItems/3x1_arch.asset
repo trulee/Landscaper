@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32691d6fb1f0541d39371534536f6158, type: 3}
   m_Name: 3x1_arch
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  DisplayName: 
-  ItemID: 
-  LengthX: 0
-  LengthZ: 0
-  ItemPrefab: {fileID: 0}
-  mesh: {fileID: 0}
+  DisplayName: Arch
+  ItemID: archTR
+  LengthX: 3
+  LengthZ: 1
+  ItemPrefab: {fileID: 1995571296753292646, guid: 2c267526682fa4e2d866d1998cac8bf9, type: 3}
+  mesh: {fileID: 1960654409700015248, guid: a4622ea4764c246e8adc6b9527ed779d, type: 3}
   CanOverlap: 0
-  IsArch: 0
+  IsArch: 1
   SafeClimates: 
   Styles: 
