@@ -15,7 +15,7 @@ public class VolumeToggleButton : MonoBehaviour
         { SetMusic(!_audioSource.mute); }
         else
         {
-            GetComponent<Button>().interactable = false;
+            GetComponent<Toggle>().interactable = false;
         }
     }
 

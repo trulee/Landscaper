@@ -9,7 +9,9 @@ public class ItemData : ScriptableObject
     public int LengthX; // longest side is always X
     public int LengthZ;
     public GameObject ItemPrefab; // An ItemParent prefab that is designed to work with the grid
+    public Sprite Sprite;
     public Mesh mesh; // The actual item mesh
+    public List<Material> Materials;
     public bool CanOverlap; // true if this object can share grid space with other items.
     public bool IsArch; // Arches only occupy their first and last square 
     public List<Climate> SafeClimates;

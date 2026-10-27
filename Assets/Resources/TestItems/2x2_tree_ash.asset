@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32691d6fb1f0541d39371534536f6158, type: 3}
+  m_Name: 2x2_tree_ash
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  DisplayName: Ash
+  ItemID: treeAsh
+  LengthX: 2
+  LengthZ: 2
+  ItemPrefab: {fileID: 3662615796418515509, guid: ca933d65edf3c449e9cbccca74c242e6, type: 3}
+  Sprite: {fileID: 0}
+  mesh: {fileID: 4542573763548188204, guid: be9f7f4fbeaf8cc4d8218c440af009c6, type: 3}
+  Materials:
+  - {fileID: 2100000, guid: d3c501c799ecdc5448d8d900bcc43c5d, type: 2}
+  - {fileID: 2100000, guid: f7f816762566de548a6bb6370edcdde4, type: 2}
+  - {fileID: 2100000, guid: 27df2b7305229e24db7300a51d0afe66, type: 2}
+  CanOverlap: 0
+  IsArch: 0
+  SafeClimates: 00000000
+  Styles: 

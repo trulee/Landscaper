@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -41,6 +42,10 @@ public class UIManager : MonoBehaviour
 
     }
 
+    public void ToggleButtonOpacity(Toggle toggle)
+    {
+        toggle.GetComponent<Image>().color = toggle.GetComponent<Image>().color.WithAlpha(toggle.isOn ? 1f : 0.5f);
+    }
 
 
 }

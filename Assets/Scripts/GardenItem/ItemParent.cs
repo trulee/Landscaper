@@ -13,6 +13,11 @@ public class ItemParent : MonoBehaviour
     {
         _itemData = _data;
         _itemChild.SetMesh(_data.mesh);
+        if (_data.Materials.Count > 0)
+        {
+            _itemChild.SetMaterial(_data.Materials[0]);
+        }
+
     }
 
 

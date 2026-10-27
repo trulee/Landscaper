@@ -40,17 +40,9 @@ PrefabInstance:
       propertyPath: m_Center.z
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 3376233226069569920, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 4680309671896680973, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_IsActive
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4921903083420113814, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
-      propertyPath: m_Mesh
-      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5220269668398276347, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_EditMode
@@ -146,7 +138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8833764337298459571, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_VersionIndex
-      value: 287
+      value: 290
       objectReference: {fileID: 0}
     - target: {fileID: 8833764337298459571, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_Tangents.Array.data[0].y

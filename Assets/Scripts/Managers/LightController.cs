@@ -9,20 +9,20 @@ public class LightController : MonoBehaviour
     [SerializeField] Animator _camAnimator;
     [SerializeField] Light _light;
     public List<LightState> LightStates; // These states are set in the inspector, and then I have to make an animation for each transition
-    int _currentStateIndex = 0;
+    public int CurrentStateIndex { get; private set; } = 0;
 
     void Start()
     {
         // Default to first state 
-        _currentStateIndex = 0;
+        CurrentStateIndex = 0;
         SetLightState();
     }
 
     [ContextMenu("Trigger Time Change")]
     public void TransitionToNextPhase()
     {
-        _currentStateIndex++;
-        if (_currentStateIndex == LightStates.Count) { _currentStateIndex = 0; }
+        CurrentStateIndex++;
+        if (CurrentStateIndex == LightStates.Count) { CurrentStateIndex = 0; }
 
         // Call the animations
         _sunAnimator.SetTrigger("Next");
@@ -37,7 +37,7 @@ public class LightController : MonoBehaviour
 
     private void SetLightState()
     {
-        LightState state = LightStates[_currentStateIndex];
+        LightState state = LightStates[CurrentStateIndex];
         _mainCamera.backgroundColor = state.BackgroundColor;
         transform.eulerAngles = state.LightAngle;
         _light.color = state.LightColor;

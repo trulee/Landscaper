@@ -10,6 +10,8 @@ public class PlatformManager : MonoBehaviour
     [SerializeField] private int LengthX;
     [SerializeField] private int LengthY;
     [SerializeField] private GameObject _visibleGrid;
+    [SerializeField] private GameObject _terrainPlane; // Plane has pivot in center instead of corner, so i have to move it separately
+
     [SerializeField] private GameObject _cameraFocus;
     [SerializeField] private PolyShape _platform;
     private LevelData _levelData;
@@ -34,10 +36,10 @@ public class PlatformManager : MonoBehaviour
         Vector3 center = new(levelData.LengthX / 2f, 0, levelData.LengthZ / 2f);
 
         _cameraFocus.transform.position = center + new Vector3(0, 0.3f, 0);
-        _visibleGrid.transform.position = center + new Vector3(0, 0.1f, 0);
+        _terrainPlane.transform.position = center + new Vector3(0, 0.1f, 0);
 
         _platform.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f); // default scale is 10x10 grid
-        _visibleGrid.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f);
+        _terrainPlane.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f);
 
     }
 
@@ -62,6 +64,11 @@ public class PlatformManager : MonoBehaviour
     public void SetGridVisibility(bool isVisible)
     {
         _visibleGrid.SetActive(isVisible);
+    }
+
+    public bool IsGridOn()
+    {
+        return _visibleGrid.activeSelf;
     }
 
     public bool IsPositionAvailable(Vector3 pos, ItemParent itemParent)

@@ -49,6 +49,7 @@ MonoBehaviour:
   _itemParent: {fileID: 7581982914377458146}
   colliderMesh: {fileID: 2860458753518637772}
   itemMesh: {fileID: 7962421177067128660}
+  _itemRenderer: {fileID: 5288568012460438430}
 --- !u!64 &2860458753518637772
 MeshCollider:
   m_ObjectHideFlags: 0

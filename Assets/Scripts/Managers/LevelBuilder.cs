@@ -10,7 +10,6 @@ public class LevelBuilder : MonoBehaviour
 {
     public LevelData _levelData;
     [SerializeField] private GameObject _itemContainer;
-    [SerializeField] private Toggle VisibleGridToggle;
     public ItemDatabase _itemDatabase;
 
     void Start()
@@ -47,7 +46,7 @@ public class LevelBuilder : MonoBehaviour
         LevelData data = _levelData.GenDeepCopy();
         data.Items = GetAllItems();
 
-        data.levelSettings.GridOn = VisibleGridToggle.isOn;
+        data.levelSettings.GridOn = PlatformManager.Instance.IsGridOn();
 
         LevelTransitionManager.Instance.AddSavedCreation(data);
     }

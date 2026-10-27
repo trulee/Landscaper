@@ -623,7 +623,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &410087040
 Light:
   m_ObjectHideFlags: 0
@@ -1161,6 +1161,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: VolumeToggleButton
       objectReference: {fileID: 0}
+    - target: {fileID: 7654990077382085693, guid: d8087d4c7c15f4074a7594b83af4a430, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1368,7 +1372,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1280, y: 720}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -1413,8 +1417,8 @@ RectTransform:
   m_Children:
   - {fileID: 1256058773}
   - {fileID: 137736157}
-  - {fileID: 1405515349}
   - {fileID: 1027800793}
+  - {fileID: 1405515349}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1442,12 +1446,40 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2125151708}
     m_Modifications:
+    - target: {fileID: 24812978196655928, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 24812978196655928, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 24812978196655928, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 24812978196655928, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2537529685206629364, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2537529685206629364, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2537529685206629364, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703777050698954899, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703777050698954899, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4739136519055334641, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
@@ -1538,9 +1570,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6650845815509172024, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_Value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7636738655349772568, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7636738655349772568, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8134303090566549625, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
       propertyPath: m_Name
       value: Journal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134303090566549625, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
