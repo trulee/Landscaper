@@ -18,6 +18,7 @@ MonoBehaviour:
   LevelCount: 2
   levelSettings:
     GridOn: 1
+    LightStyleIndex: 0
   Items: []
   LevelClimate: 0
   LevelStyles: 01000000

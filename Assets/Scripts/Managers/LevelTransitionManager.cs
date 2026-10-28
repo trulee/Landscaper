@@ -10,7 +10,6 @@ public class LevelTransitionManager : MonoBehaviour
 
     public LevelMode LevelMode { get; private set; }
     public LevelData LevelData;
-    public LevelDesignDatabase AllLevels;
     public List<LevelData> SavedCreations;
 
     private void Awake()
@@ -26,11 +25,6 @@ public class LevelTransitionManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    void Start()
-    {
-        AllLevels.Init();
-    }
-
     public void OnClickEnterSandboxMode()
     {
         LevelMode = LevelMode.Sandbox;
@@ -43,7 +37,7 @@ public class LevelTransitionManager : MonoBehaviour
     public void OnClickEnterCampaignMode()
     {
         LevelMode = LevelMode.Campaign;
-        LevelData = AllLevels.Levels.First(lvl => lvl.LevelCount == 1);
+        LevelData = GameManager.Instance.GetOrGenCurrentCampaignLevelData();
 
         LoadNewGameScene();
     }
@@ -68,17 +62,12 @@ public class LevelTransitionManager : MonoBehaviour
         LoadNewGameScene();
     }
 
+    // TEMP HELPER FUNCTION
     // Progress to next level in campaign mode
     public void OnClickNextLevel()
     {
-        int currentLevel = LevelData.LevelCount;
-        LevelData = AllLevels.Levels.FirstOrDefault(lvl => lvl.LevelCount == currentLevel + 1);
-
-        if (LevelData == null)
-        {
-            LevelData = (LevelData)ScriptableObject.CreateInstance("LevelData");
-            LevelData.GenerateCampaignLevelData(currentLevel + 1);
-        }
+        GameManager.Instance.FinishLevel();
+        LevelData = GameManager.Instance.GetOrGenCurrentCampaignLevelData();
 
         LoadNewGameScene();
     }
@@ -86,6 +75,11 @@ public class LevelTransitionManager : MonoBehaviour
     public void AddSavedCreation(LevelData saveData)
     {
         SavedCreations.Add(saveData);
+    }
+
+    public void DeleteSavedCreation(LevelData saveData)
+    {
+        SavedCreations.Remove(saveData);
     }
 
     public List<LevelData> GetSavedCreations()

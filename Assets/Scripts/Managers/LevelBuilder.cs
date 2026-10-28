@@ -10,6 +10,7 @@ public class LevelBuilder : MonoBehaviour
 {
     public LevelData _levelData;
     [SerializeField] private GameObject _itemContainer;
+    [SerializeField] private LightController _lightController;
     public ItemDatabase _itemDatabase;
 
     void Start()
@@ -32,6 +33,7 @@ public class LevelBuilder : MonoBehaviour
         LoadSavedItems(); // load the items first!
         UIManager.Instance.SetLevelData(m?.LevelMode ?? LevelMode.Sandbox, _levelData); // UI set up
         PlatformManager.Instance.SetUpLevel(_levelData);
+        _lightController.SetStateByIndex(_levelData.levelSettings.LightStyleIndex);
 
     }
 
@@ -43,12 +45,12 @@ public class LevelBuilder : MonoBehaviour
 
     public void SaveLevelData()
     {
-        LevelData data = _levelData.GenDeepCopy();
-        data.Items = GetAllItems();
+        LevelData copyData = _levelData.GenDeepCopy();
+        copyData.Items = GetAllItems();
 
-        data.levelSettings.GridOn = PlatformManager.Instance.IsGridOn();
-
-        LevelTransitionManager.Instance.AddSavedCreation(data);
+        copyData.levelSettings.GridOn = PlatformManager.Instance.IsGridOn();
+        copyData.levelSettings.LightStyleIndex = _lightController.CurrentStateIndex;
+        LevelTransitionManager.Instance.AddSavedCreation(copyData);
     }
 
     private void LoadSavedItems()

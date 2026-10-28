@@ -9,9 +9,9 @@ public class LightChangeButton : MonoBehaviour
     [SerializeField] List<Sprite> _sprites;
     [SerializeField] LightController _lightController;
 
-    void Start()
+    public void SetSprite(int index)
     {
-        _iconComponent.sprite = _sprites[_lightController.CurrentStateIndex];
+        _iconComponent.sprite = _sprites[index];
     }
 
     public void OnClick()

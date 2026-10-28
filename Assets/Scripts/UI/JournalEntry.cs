@@ -18,4 +18,14 @@ public class JournalEntry : MonoBehaviour
     {
         LevelTransitionManager.Instance.LoadJournalEntry(_levelData);
     }
+
+    public void OnClickDelete()
+    {
+        // TODO show confirmation first
+        LevelTransitionManager.Instance.DeleteSavedCreation(_levelData);
+        // I prob have to also delete the image from wherever it's stored
+
+        Destroy(gameObject);
+
+    }
 }

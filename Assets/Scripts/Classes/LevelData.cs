@@ -48,9 +48,11 @@ public class LevelData : ScriptableObject
         copy.LengthZ = LengthZ;
         copy.LevelCount = LevelCount;
 
-        copy.levelSettings = levelSettings;
+        copy.levelSettings = new LevelSettingData(levelSettings);
         copy.LevelClimate = LevelClimate;
         copy.LevelStyles = LevelStyles;
+
+        copy.Items = new();
 
         return copy;
     }

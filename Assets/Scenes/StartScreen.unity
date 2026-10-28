@@ -1186,6 +1186,7 @@ GameObject:
   - component: {fileID: 1872906443}
   - component: {fileID: 1872906444}
   - component: {fileID: 1872906445}
+  - component: {fileID: 1872906446}
   m_Layer: 0
   m_Name: _TransitionManager
   m_TagString: Untagged
@@ -1221,7 +1222,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   LevelData: {fileID: 0}
-  AllLevels: {fileID: 11400000, guid: 924d77db8b60e495fa4d769bf68faa4f, type: 2}
   SavedCreations: []
 --- !u!82 &1872906445
 AudioSource:
@@ -1320,6 +1320,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1872906446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872906441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c013d7e4ae73461a91bf8365df7edae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  AllLevels: {fileID: 11400000, guid: 924d77db8b60e495fa4d769bf68faa4f, type: 2}
 --- !u!1 &2125151704
 GameObject:
   m_ObjectHideFlags: 0
@@ -1460,6 +1473,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 24812978196655928, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1044175795552404078, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}
+      propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2537529685206629364, guid: 66eae8923d89346c8825fa4fc5ec6f73, type: 3}

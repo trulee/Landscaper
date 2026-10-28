@@ -4,5 +4,12 @@ using System;
 public class LevelSettingData
 {
     public bool GridOn = true;
-    // Light setting
+    public int LightStyleIndex = 0;
+
+    public LevelSettingData() { }
+    public LevelSettingData(LevelSettingData og)
+    {
+        GridOn = og.GridOn;
+        LightStyleIndex = og.LightStyleIndex;
+    }
 }
