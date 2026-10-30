@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 public class SelectedItemMenu : MonoBehaviour
 {
     public ItemParent _selectedItem;
-    private Vector3 _worldPosition = Vector3.zero;
+    private Vector3 _worldPosition;
+
     void Update()
     {
         transform.position = Camera.main.WorldToScreenPoint(_worldPosition);
@@ -12,7 +13,7 @@ public class SelectedItemMenu : MonoBehaviour
 
     public void SetSelectedItem(ItemParent item)
     {
-        _selectedItem?.DeselectItem();
+        DeselectItem();
         if (_selectedItem == item)
         {
             Hide();
@@ -25,10 +26,17 @@ public class SelectedItemMenu : MonoBehaviour
         }
     }
 
+    // Note that Hide does not deselect the item
     public void Hide()
     {
         gameObject.SetActive(false);
         _selectedItem = null;
+    }
+
+    // Note that deselect does not hide the item menu
+    public void DeselectItem()
+    {
+        _selectedItem?.DeselectItem();
     }
 
     public void OnClickMoveObject()
@@ -52,20 +60,9 @@ public class SelectedItemMenu : MonoBehaviour
     public void OnClickCopyItem()
     {
         ItemParent copy = PlacementManager.Instance.CreateNewObject(_selectedItem.GetItemData());
+        copy.SetRotation(_selectedItem.GetRotation());
         SetSelectedItem(copy);
         OnClickMoveObject(); // Go straight to move mode for the new copy
-    }
-
-    private void SetPosition(Vector3 targetTransform)
-    {
-        // Get the 3D world position of an object
-        Vector3 worldPos = targetTransform;
-
-        // Convert to pixel coordinates on the screen
-        // Vector2 mousePosition = Mouse.current.position.ReadValue();
-        // Vector2 offset = new Vector2(100, 100);
-        transform.position = Camera.main.WorldToScreenPoint(worldPos);
-        _worldPosition = Camera.main.WorldToScreenPoint(worldPos);
     }
 
 }

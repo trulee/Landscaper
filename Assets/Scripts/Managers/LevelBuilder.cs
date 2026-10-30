@@ -1,11 +1,8 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using System.Linq;
-using UnityEngine.UI;
 
-[Serializable]
 public class LevelBuilder : MonoBehaviour
 {
     public LevelData _levelData;
@@ -18,6 +15,7 @@ public class LevelBuilder : MonoBehaviour
         LevelTransitionManager m = LevelTransitionManager.Instance;
         if (m == null)
         {
+            // Only for testing - loading the GameScene directly will hit this
             _levelData = (LevelData)ScriptableObject.CreateInstance("LevelData");
             _levelData.InitSandboxLevelData();
         }
@@ -39,18 +37,29 @@ public class LevelBuilder : MonoBehaviour
 
     public void OnClickNextLevel()
     {
-        SaveLevelData();
+        OnClickSaveAs(); // Save diorama to Saved Creations 
         LevelTransitionManager.Instance.OnClickNextLevel();
     }
 
-    public void SaveLevelData()
+    public void OnClickSave()
     {
-        LevelData copyData = _levelData.GenDeepCopy();
-        copyData.Items = GetAllItems();
+        SaveCurrentLevelState();
+    }
 
-        copyData.levelSettings.GridOn = PlatformManager.Instance.IsGridOn();
-        copyData.levelSettings.LightStyleIndex = _lightController.CurrentStateIndex;
-        LevelTransitionManager.Instance.AddSavedCreation(copyData);
+    public void OnClickSaveAs()
+    {
+        _levelData = _levelData.GenDeepCopy();
+        SaveCurrentLevelState();
+        LevelTransitionManager.Instance.AddSavedCreation(_levelData);
+        UIManager.Instance.EnableSaveButton();
+    }
+
+    // Update the current LevelData object
+    private void SaveCurrentLevelState()
+    {
+        _levelData.Items = GetAllItems();
+        _levelData.levelSettings.GridOn = PlatformManager.Instance.IsGridOn();
+        _levelData.levelSettings.LightStyleIndex = _lightController.CurrentStateIndex;
     }
 
     private void LoadSavedItems()

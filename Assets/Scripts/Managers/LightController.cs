@@ -46,14 +46,10 @@ public class LightController : MonoBehaviour
     {
         _sunAnimator.enabled = false;
         _camAnimator.enabled = false;
-        // Set the new values
-        // SetLightState();
     }
 
-    [ContextMenu("Trigger lighting setup")]
-    public void SetLightState()
+    private void SetLightState()
     {
-        Debug.Log("Set Light State " + CurrentStateIndex);
         LightState state = LightStates[CurrentStateIndex];
         _mainCamera.backgroundColor = state.BackgroundColor;
         transform.eulerAngles = state.LightAngle;

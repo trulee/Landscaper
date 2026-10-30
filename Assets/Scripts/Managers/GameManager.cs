@@ -32,10 +32,12 @@ public class GameManager : MonoBehaviour
     {
         if (_currentCampaignLevel == null)
         {
-            _currentCampaignLevel = AllLevels.Levels.FirstOrDefault(lvl => lvl.LevelCount == GetCurrentLevel());
+            // Get a copy of the next level design
+            _currentCampaignLevel = AllLevels.Levels.FirstOrDefault(lvl => lvl.LevelCount == GetCurrentLevel()).GenDeepCopy();
         }
         if (_currentCampaignLevel == null)
         {
+            // This is a new level that is getting generated for the first time
             _currentCampaignLevel = (LevelData)ScriptableObject.CreateInstance("LevelData");
             _currentCampaignLevel.GenerateCampaignLevelData(GetCurrentLevel());
         }
@@ -58,6 +60,5 @@ public class GameManager : MonoBehaviour
         _levelsCompleted++;
         _currentCampaignLevel = null;
     }
-
 
 }

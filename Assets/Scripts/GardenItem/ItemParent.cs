@@ -163,7 +163,6 @@ public class ItemParent : MonoBehaviour
 
     public void DeselectItem()
     {
-
         OnSetPlacement();
     }
 

@@ -72,7 +72,7 @@ public class PlacementManager : MonoBehaviour
     // Helper that ALL item instantiation should go through.
     public ItemParent CreateNewObject(ItemData itemData)
     {
-        GameObject obj = Instantiate(itemData.ItemPrefab, Vector3.zero, Quaternion.identity, _itemContainer.transform);
+        GameObject obj = Instantiate(itemData.ItemPrefab, Vector3.down * 50, Quaternion.identity, _itemContainer.transform);
         ItemParent itemParent = obj.GetComponent<ItemParent>();
         itemParent.Init(itemData);
 

@@ -11,7 +11,7 @@ public class InteriorCamera : MonoBehaviour
     public Vector3 focusTargetOffset;
     public float distance = 10f;
     public float rotationSpeed = 90f; // degrees per second
-    public float zoomSpeed = 5f; // meters per second
+    public float zoomSpeed; // meters per second, def 10
     public float moveSmoothing = 10f;
 
     [Header("Pitch Limits")]
@@ -58,9 +58,9 @@ public class InteriorCamera : MonoBehaviour
             vertical -= 1f;
 
         if (Mouse.current.scroll.up.IsPressed())
-            zoom += 1f;
-        if (Mouse.current.scroll.down.IsPressed())
             zoom -= 1f;
+        if (Mouse.current.scroll.down.IsPressed())
+            zoom += 1f;
 
         yaw += horizontal * rotationSpeed * Time.deltaTime % 360;
         pitch += vertical * rotationSpeed * Time.deltaTime;
