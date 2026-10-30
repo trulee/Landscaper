@@ -32,13 +32,12 @@ public class ItemParent : MonoBehaviour
         }
         else
         {
-            PlatformManager.Instance.RemoveItemFromGrid(this);
             transform.position += GetRotatedGridPoint(clockwise);
             transform.Rotate(Vector3.up, rotation);
-            PlatformManager.Instance.AddItemToGrid(transform.position, this);
         }
     }
 
+    // Used for loading saved items and copying an item
     public void SetRotation(float rotation)
     {
         if (_itemData.GetLengthX() == _itemData.GetLengthZ())

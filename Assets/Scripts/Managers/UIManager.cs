@@ -18,6 +18,7 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private Toggle _gridToggle;
 
+    [SerializeField] private GameObject _catalogMenu;
     [SerializeField] private ClickInputManager _clickInputManager; // This should be moved out of this class eventually
 
 
@@ -82,5 +83,26 @@ public class UIManager : MonoBehaviour
         toggle.GetComponent<Image>().color = toggle.GetComponent<Image>().color.WithAlpha(toggle.isOn ? 1f : 0.5f);
     }
 
+    public void OnClickCatalogToggle()
+    {
+        if (_catalogMenu.activeSelf)
+        {
+            HideCatalog();
+        }
+        else
+        {
+            ShowCatalog();
+        }
+    }
+    private void ShowCatalog()
+    {
+        _catalogMenu.SetActive(true);
+    }
+
+    public void HideCatalog()
+    {
+        _catalogButton.isOn = false;
+        _catalogMenu.SetActive(false);
+    }
 
 }

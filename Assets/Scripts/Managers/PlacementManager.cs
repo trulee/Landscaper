@@ -43,6 +43,7 @@ public class PlacementManager : MonoBehaviour
         _isInventoryPlacement = false;
         CreatePreviewItem();
         IsActive = true;
+        UIManager.Instance.HideCatalog();
     }
 
     public void StartPlacementMode(ItemParent item)
@@ -51,6 +52,7 @@ public class PlacementManager : MonoBehaviour
         _isInventoryPlacement = false;
         _currentPreviewObject = item.gameObject;
         IsActive = true;
+        UIManager.Instance.HideCatalog();
     }
 
     public void CancelPlacementMode()
@@ -174,12 +176,11 @@ public class PlacementManager : MonoBehaviour
                     }
                 }
 
-                // NOTE IM HIDING THIS BC IDK IF I WANT THIS TO WORK THIS WAY
                 // If the player right clicks, cancel placement mode
-                // if (Mouse.current.rightButton.wasPressedThisFrame)
-                // {
-                //     CancelPlacementMode();
-                // }
+                if (Mouse.current.rightButton.wasPressedThisFrame)
+                {
+                    CancelPlacementMode();
+                }
 
                 // If the player clicks, finalize placement (only if valid)
                 if (Mouse.current.leftButton.wasPressedThisFrame)
