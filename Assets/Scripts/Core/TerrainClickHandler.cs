@@ -6,8 +6,8 @@ public class TerrainClickHandler : MonoBehaviour, IClickable
     [SerializeField] private SelectedItemMenu _selectedItemMenu;
     public void OnClick()
     {
-        _selectedItemMenu.DeselectItem();
-        _selectedItemMenu.Hide();
+        if (_selectedItemMenu.DeselectCurrentItem())
+        { _selectedItemMenu.Hide(); }
     }
 
 }

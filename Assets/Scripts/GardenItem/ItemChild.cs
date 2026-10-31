@@ -8,7 +8,7 @@ public class ItemChild : MonoBehaviour, IClickable
     [SerializeField] private MeshRenderer _itemRenderer;
     public void OnClick()
     {
-        _itemParent.SelectItem();
+        UIManager.Instance.OpenSelectedItemView(_itemParent);
     }
 
     public void SetMesh(Mesh m)

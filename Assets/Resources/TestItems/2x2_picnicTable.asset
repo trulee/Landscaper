@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32691d6fb1f0541d39371534536f6158, type: 3}
   m_Name: 2x2_picnicTable
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  DisplayName: Square Fountain
-  ItemID: squareFountainTR
+  DisplayName: Picnic Table
+  ItemID: picnicTable
   LengthX: 2
   LengthZ: 2
   ItemPrefab: {fileID: 3662615796418515509, guid: ca933d65edf3c449e9cbccca74c242e6, type: 3}
   Sprite: {fileID: 0}
-  mesh: {fileID: -7545831556655825222, guid: 5babea6d4f73b4a509ad801cae4ea8e8, type: 3}
+  mesh: {fileID: 4260178569010895427, guid: 45a9ff713d320448c9f636933fc5f50e, type: 3}
   Materials:
   - {fileID: 2100000, guid: 115ef198e37744f39a66c812837198d2, type: 2}
   CanOverlap: 0

@@ -13,16 +13,19 @@ public class SelectedItemMenu : MonoBehaviour
 
     public void SetSelectedItem(ItemParent item)
     {
-        DeselectItem();
-        if (_selectedItem == item)
+        if (DeselectCurrentItem())
         {
-            Hide();
-        }
-        else
-        {
-            _worldPosition = item.gameObject.transform.position;
-            _selectedItem = item;
-            gameObject.SetActive(true);
+            if (_selectedItem == item)
+            {
+                Hide();
+            }
+            else
+            {
+                _worldPosition = item.gameObject.transform.position;
+                _selectedItem = item;
+                _selectedItem.SelectItem();
+                gameObject.SetActive(true);
+            }
         }
     }
 
@@ -34,14 +37,18 @@ public class SelectedItemMenu : MonoBehaviour
     }
 
     // Note that deselect does not hide the item menu
-    public void DeselectItem()
+    public bool DeselectCurrentItem()
     {
-        _selectedItem?.DeselectItem();
+        bool result = _selectedItem == null || _selectedItem.DeselectItem();
+        if (result)
+        {
+            _selectedItem = null;
+        }
+        return result;
     }
 
     public void OnClickMoveObject()
     {
-        _selectedItem.PrepareToMoveItem();
         PlacementManager.Instance.StartPlacementMode(_selectedItem);
         Hide();
     }
@@ -59,10 +66,14 @@ public class SelectedItemMenu : MonoBehaviour
 
     public void OnClickCopyItem()
     {
-        ItemParent copy = PlacementManager.Instance.CreateNewObject(_selectedItem.GetItemData());
-        copy.SetRotation(_selectedItem.GetRotation());
-        SetSelectedItem(copy);
-        OnClickMoveObject(); // Go straight to move mode for the new copy
+        ItemParent og = _selectedItem;
+        if (DeselectCurrentItem())
+        {
+            ItemParent copy = PlacementManager.Instance.CreateNewObject(og.GetItemData());
+            copy.SetRotation(og.GetRotation());
+            SetSelectedItem(copy);
+            OnClickMoveObject(); // Go straight to move mode for the new copy
+        }
     }
 
 }

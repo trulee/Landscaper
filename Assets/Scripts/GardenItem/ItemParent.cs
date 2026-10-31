@@ -17,7 +17,6 @@ public class ItemParent : MonoBehaviour
         {
             _itemChild.SetMaterial(_data.Materials[0]);
         }
-
     }
 
 
@@ -34,6 +33,8 @@ public class ItemParent : MonoBehaviour
         {
             transform.position += GetRotatedGridPoint(clockwise);
             transform.Rotate(Vector3.up, rotation);
+            // Check and show validity of new position
+            SetFootprintMaterial(PlatformManager.Instance.IsPositionAvailable(transform.position, this));
         }
     }
 
@@ -157,12 +158,17 @@ public class ItemParent : MonoBehaviour
         SetFootprintVisibility(true);
         _footprint.ShowAsValid();
         PrepareToMoveItem();
-        UIManager.Instance.OpenSelectedItemView(this);
     }
 
-    public void DeselectItem()
+    // Returns true on successful placement
+    public bool DeselectItem()
     {
-        OnSetPlacement();
+        if (PlatformManager.Instance.IsPositionAvailable(transform.position, this))
+        {
+            OnSetPlacement();
+            return true;
+        }
+        return false;
     }
 
     public void OnSetPlacement()
@@ -205,9 +211,6 @@ public class ItemParent : MonoBehaviour
             _footprint.ShowAsInvalid();
         }
     }
-
-
-
 
     #endregion
 

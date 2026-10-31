@@ -98,13 +98,14 @@ public class PlatformManager : MonoBehaviour
     {
         foreach (Vector3 p in itemParent.GetGridPositionsOccupiedByObject(itemParent.transform.position))
         {
-            gridState.Remove(p);
+            if (GetItemAtLocation(p) == itemParent) gridState.Remove(p);
         }
     }
 
     public ItemParent GetItemAtLocation(Vector3 pos)
     {
-        return gridState[pos]?.Item;
+        gridState.TryGetValue(pos, out GridData data);
+        return data?.Item;
     }
 
 

@@ -33,7 +33,8 @@ public class GameManager : MonoBehaviour
         if (_currentCampaignLevel == null)
         {
             // Get a copy of the next level design
-            _currentCampaignLevel = AllLevels.Levels.FirstOrDefault(lvl => lvl.LevelCount == GetCurrentLevel()).GenDeepCopy();
+            LevelData presetLevel = AllLevels.Levels.FirstOrDefault(lvl => lvl.LevelCount == GetCurrentLevel());
+            _currentCampaignLevel = presetLevel == null ? null : presetLevel.GenDeepCopy();
         }
         if (_currentCampaignLevel == null)
         {
