@@ -13,9 +13,10 @@ public class SelectedItemMenu : MonoBehaviour
 
     public void SetSelectedItem(ItemParent item)
     {
+        ItemParent prev = _selectedItem;
         if (DeselectCurrentItem())
         {
-            if (_selectedItem == item)
+            if (prev == item)
             {
                 Hide();
             }

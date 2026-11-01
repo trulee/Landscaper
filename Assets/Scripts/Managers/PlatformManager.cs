@@ -52,15 +52,6 @@ public class PlatformManager : MonoBehaviour
         }
     }
 
-    [ContextMenu("Print platform points")]
-    public void PrintPolyShape()
-    {
-        foreach (Vector3 pos in _platform.controlPoints)
-        {
-            Debug.Log(pos);
-        }
-    }
-
     public void SetGridVisibility(bool isVisible)
     {
         _visibleGrid.SetActive(isVisible);

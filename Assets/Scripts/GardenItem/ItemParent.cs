@@ -31,10 +31,10 @@ public class ItemParent : MonoBehaviour
         }
         else
         {
-            transform.position += GetRotatedGridPoint(clockwise);
+            // transform.position += GetRotatedGridPoint(clockwise);
             transform.Rotate(Vector3.up, rotation);
             // Check and show validity of new position
-            SetFootprintMaterial(PlatformManager.Instance.IsPositionAvailable(transform.position, this));
+            SetFootprintMaterial(PlatformManager.Instance.IsPositionAvailable(GetGridPosition(), this));
         }
     }
 
@@ -94,6 +94,9 @@ public class ItemParent : MonoBehaviour
 
     public List<Vector3> GetGridPositionsOccupiedByObject(Vector3 pos)
     {
+        // position may be center of square, so floor both coordinates 
+        pos = new Vector3(Mathf.Floor(pos.x), 0, Mathf.Floor(pos.z));
+
         List<Vector3> result = new();
         if (GetItemData().CanOverlap)
         {
@@ -133,15 +136,18 @@ public class ItemParent : MonoBehaviour
 
                 if (currentRotation == 90)
                 {
-                    result.Add(pos - new Vector3(0, 0, i + 1));
+                    // Pointing down, -Z
+                    result.Add(pos - new Vector3(0, 0, i));
                 }
                 else if (currentRotation == 180)
                 {
-                    result.Add(pos + new Vector3(-i - 1, 0, -1));
+                    // Pointing backwards, -X
+                    result.Add(pos - new Vector3(i, 0, 0));
                 }
                 else if (currentRotation == -90 || currentRotation == 270)
                 {
-                    result.Add(pos + new Vector3(-1, 0, i));
+                    // Pointing up, +Z
+                    result.Add(pos + new Vector3(0, 0, i));
                 }
                 else
                 {
@@ -163,7 +169,7 @@ public class ItemParent : MonoBehaviour
     // Returns true on successful placement
     public bool DeselectItem()
     {
-        if (PlatformManager.Instance.IsPositionAvailable(transform.position, this))
+        if (PlatformManager.Instance.IsPositionAvailable(GetGridPosition(), this))
         {
             OnSetPlacement();
             return true;
@@ -174,7 +180,7 @@ public class ItemParent : MonoBehaviour
     public void OnSetPlacement()
     {
         SetFootprintVisibility(false);
-        PlatformManager.Instance.AddItemToGrid(transform.position, this);
+        PlatformManager.Instance.AddItemToGrid(GetGridPosition(), this);
     }
 
     // Called when an already placed item is getting moved
@@ -192,6 +198,12 @@ public class ItemParent : MonoBehaviour
     public ItemData GetItemData()
     {
         return _itemData;
+    }
+
+    public Vector3 GetGridPosition()
+    {
+        Vector3 pos = transform.position;
+        return new Vector3(Mathf.Floor(pos.x), pos.y, Mathf.Floor(pos.z));
     }
 
     public void DeleteFromGarden()

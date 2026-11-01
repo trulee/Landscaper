@@ -125,7 +125,7 @@ public class PlacementManager : MonoBehaviour
             // Get mouse coordinates in world
             Vector2 mousePosition = Mouse.current.position.ReadValue();
             Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-            Vector3 offsetFromCenter = new(_grid.cellSize.x / 2f, _grid.cellSize.y / 2f, _grid.cellSize.z / 2f);
+            Vector3 offsetFromCenter = new(0, _grid.cellSize.y / 2f, 0);
             if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
             {
                 Vector3 gridPoint = _grid.GetCellCenterWorld(_grid.WorldToCell(hit.point)) - offsetFromCenter;
