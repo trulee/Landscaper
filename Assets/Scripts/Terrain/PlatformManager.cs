@@ -15,7 +15,8 @@ public class PlatformManager : MonoBehaviour
     [SerializeField] private GameObject _cameraFocus;
     [SerializeField] private PolyShape _platform;
     private LevelData _levelData;
-
+    public GridMap ItemMap = new();
+    public GridMap PathMap = new();
     public Dictionary<Vector3, GridData> gridState = new(); // Stores occupied blocks of the grid
 
     void Awake()
@@ -36,7 +37,7 @@ public class PlatformManager : MonoBehaviour
         Vector3 center = new(levelData.LengthX / 2f, 0, levelData.LengthZ / 2f);
 
         _cameraFocus.transform.position = center + new Vector3(0, 0.3f, 0);
-        _terrainPlane.transform.position = center + new Vector3(0, 0.1f, 0);
+        _terrainPlane.transform.position = center + new Vector3(0, 0.01f, 0);
 
         _platform.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f); // default scale is 10x10 grid
         _terrainPlane.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f);
@@ -64,46 +65,46 @@ public class PlatformManager : MonoBehaviour
 
     public bool IsPositionAvailable(Vector3 pos, ItemParent itemParent)
     {
-        List<Vector3> takenSpots = itemParent.GetGridPositionsOccupiedByObject(pos);
-
-        return !takenSpots.Any(
-            position =>
-                position.x >= _levelData.LengthX ||
-                position.z >= _levelData.LengthZ ||
-                position.x < 0 ||
-                position.z < 0 ||
-                gridState.ContainsKey(position)
-            );
+        if (itemParent.GetItemData().IsPath)
+        {
+            return true;
+        }
+        else
+        {
+            return ItemMap.IsPositionAvailable(pos, itemParent, _levelData);
+        }
     }
 
     public void AddItemToGrid(Vector3 pos, ItemParent itemParent)
     {
-        GridData data = new() { Item = itemParent };
-        foreach (Vector3 p in itemParent.GetGridPositionsOccupiedByObject(pos))
+        if (itemParent.GetItemData().IsPath)
         {
-            gridState.Add(p, data);
+            ItemParent maybePath = PathMap.GetItemAtLocation(pos);
+            if (maybePath != null)
+            {
+                Debug.Log("delete existing path");
+                maybePath.DeleteFromGarden();
+            }
+
+            PathMap.AddItemToGrid(pos, itemParent);
+        }
+        else
+        {
+            ItemMap.AddItemToGrid(pos, itemParent);
         }
     }
 
     public void RemoveItemFromGrid(ItemParent itemParent)
     {
-        foreach (Vector3 p in itemParent.GetGridPositionsOccupiedByObject(itemParent.transform.position))
+        if (itemParent.GetItemData().IsPath)
         {
-            if (GetItemAtLocation(p) == itemParent) gridState.Remove(p);
+            PathMap.RemoveItemFromGrid(itemParent);
+        }
+        else
+        {
+            ItemMap.RemoveItemFromGrid(itemParent);
         }
     }
 
-    public ItemParent GetItemAtLocation(Vector3 pos)
-    {
-        gridState.TryGetValue(pos, out GridData data);
-        return data?.Item;
-    }
-
-
 }
 
-[Serializable]
-public class GridData
-{
-    public ItemParent Item;
-}

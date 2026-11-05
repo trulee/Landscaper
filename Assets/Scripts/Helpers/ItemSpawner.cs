@@ -7,6 +7,7 @@ public class ItemSpawner : MonoBehaviour
 
     public void SpawnItem()
     {
-        PlacementManager.Instance.StartPlacementMode(_itemPrefab, false);
+        Debug.Log("ItemSpawner used");
+        PlacementManager.Instance.StartPlacementMode(_itemPrefab);
     }
 }

@@ -13,11 +13,12 @@ public class PlacementManager : MonoBehaviour
     public bool IsActive = false;
     private ItemData _selectedData;
     private GameObject _currentPreviewObject;
-    private bool _isInventoryPlacement;
     [SerializeField] private LayerMask layerMask; // Terrain. Use to find the point on the terrain that the mouse is pointing to.
     [SerializeField] private LayerMask _placementBlockers; // Layers that block placement (buildings, items, etc.)
 
     [SerializeField] private GameObject _itemContainer;
+    [SerializeField] private GameObject _pathContainer;
+    [SerializeField] private PathPlacementManager _pathPlacementManager;
 
     public Grid _grid;
     private float _rotation_speed = 1.5f;
@@ -34,13 +35,10 @@ public class PlacementManager : MonoBehaviour
         Instance = this;
     }
 
-    // isInventoryPlacement = true if item is from inventory. False if it's from a store.
     public void StartPlacementMode(
-        ItemData selectedData,
-        bool isInventoryPlacement)
+        ItemData selectedData)
     {
         _selectedData = selectedData;
-        _isInventoryPlacement = false;
         CreatePreviewItem();
         IsActive = true;
         UIManager.Instance.HideCatalog();
@@ -49,7 +47,6 @@ public class PlacementManager : MonoBehaviour
     public void StartPlacementMode(ItemParent item)
     {
         _selectedData = item.GetItemData();
-        _isInventoryPlacement = false;
         _currentPreviewObject = item.gameObject;
         IsActive = true;
         UIManager.Instance.HideCatalog();
@@ -74,7 +71,7 @@ public class PlacementManager : MonoBehaviour
     // Helper that ALL item instantiation should go through.
     public ItemParent CreateNewObject(ItemData itemData)
     {
-        GameObject obj = Instantiate(itemData.ItemPrefab, Vector3.down * 50, Quaternion.identity, _itemContainer.transform);
+        GameObject obj = Instantiate(itemData.ItemPrefab, Vector3.down * 50, Quaternion.identity, itemData.IsPath ? _pathContainer.transform : _itemContainer.transform);
         ItemParent itemParent = obj.GetComponent<ItemParent>();
         itemParent.Init(itemData);
 
@@ -141,40 +138,21 @@ public class PlacementManager : MonoBehaviour
                 }
 
                 // Rotate object with <> brackets keys
-                if (Keyboard.current.shiftKey.isPressed)
-                {
-                    if (Keyboard.current.periodKey.isPressed)
-                    {
-                        if (_currentPreviewObject != null)
-                        {
-                            _currentPreviewObject.transform.Rotate(Vector3.up, -_rotation_speed);
-                        }
-                    }
-                    if (Keyboard.current.commaKey.isPressed)
-                    {
-                        if (_currentPreviewObject != null)
-                        {
-                            _currentPreviewObject.transform.Rotate(Vector3.up, _rotation_speed);
-                        }
-                    }
-                }
-                else
-                {
-                    if (Keyboard.current.periodKey.wasPressedThisFrame)
-                    {
-                        if (_currentPreviewObject != null)
-                        {
-                            _currentPreviewObject.transform.RotateAround(_currentPreviewObject.transform.position + _selectedData.GetLocalRotationAxis(), Vector3.up, -90f);
-                        }
-                    }
-                    if (Keyboard.current.commaKey.wasPressedThisFrame)
-                    {
-                        if (_currentPreviewObject != null)
-                        {
-                            _currentPreviewObject.transform.RotateAround(_currentPreviewObject.transform.position + _selectedData.GetLocalRotationAxis(), Vector3.up, 90f);
-                        }
-                    }
-                }
+                // if (Keyboard.current.periodKey.wasPressedThisFrame)
+                // {
+                //     if (_currentPreviewObject != null)
+                //     {
+                //         _currentPreviewObject.transform.Rotate(Vector3.up, -_rotation_speed);
+                //     }
+                // }
+                // if (Keyboard.current.commaKey.wasPressedThisFrame)
+                // {
+                //     if (_currentPreviewObject != null)
+                //     {
+                //         _currentPreviewObject.transform.Rotate(Vector3.up, _rotation_speed);
+                //     }
+                // }
+
 
                 // If the player right clicks, cancel placement mode
                 if (Mouse.current.rightButton.wasPressedThisFrame)
@@ -185,6 +163,13 @@ public class PlacementManager : MonoBehaviour
                 // If the player clicks, finalize placement (only if valid)
                 if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
+                    if (_selectedData.IsPath)
+                    {
+                        Debug.Log("Setting first tile");
+                        StartCoroutine(EndPlacementMode());
+                        _pathPlacementManager.StartPlacementMode(_currentPreviewObject, _selectedData, gridPoint);
+                        return;
+                    }
                     if (isValid)
                     {
                         if (Keyboard.current.shiftKey.isPressed)
@@ -197,9 +182,6 @@ public class PlacementManager : MonoBehaviour
                             StartCoroutine(EndPlacementMode());
                             PlacementPostProcessing(_currentPreviewObject);
                         }
-
-                        // _f = GameObject.FindGameObjectWithTag("itemContainer");
-
                     }
                 }
             }
@@ -210,19 +192,15 @@ public class PlacementManager : MonoBehaviour
     {
         ItemParent placedItemParent = placedObject.GetComponent<ItemParent>();
         placedItemParent.OnSetPlacement();
-
-
-        // Enable Interactions
-
-        // Do any extra processing (KEEP THIS)
-        // foreach (IPlaceable p in placedObject.GetComponents<IPlaceable>())
-        // {
-        //     p.SetUpPostPlacement();
-        // }
     }
 
     public GameObject GetItemContainer()
     {
         return _itemContainer;
+    }
+
+    public GameObject GetPathContainer()
+    {
+        return _pathContainer;
     }
 }

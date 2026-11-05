@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -7,23 +8,31 @@ public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
-    [SerializeField] private SelectedItemMenu _selectedItemMenu;
-    [SerializeField] private TMP_Text _gameModeText;
-    [SerializeField] private TMP_Text _levelCountText;
-    [SerializeField] private GameObject _nextLevelButton;
+
+    [Header("Top Right Buttons")]
     [SerializeField] private Button _saveButton;
     [SerializeField] private Button _saveAsButton;
-    [SerializeField] private Toggle _catalogButton;
-    [SerializeField] private GameObject _switchToSandboxButton;
-
     [SerializeField] private Toggle _gridToggle;
 
+    [Header("Catalog")]
+    [SerializeField] private Toggle _catalogButton;
     [SerializeField] private GameObject _catalogMenu;
     [SerializeField] private ClickInputManager _clickInputManager; // This should be moved out of this class eventually
 
-
+    [Header("Selection")]
+    [SerializeField] private SelectedItemMenu _selectedItemMenu;
     public Material PreviewMaterialValid;
     public Material PreviewMaterialInvalid;
+
+    [Header("Level Info Panel")]
+    [SerializeField] private TMP_Text _gameModeText;
+    [SerializeField] private TMP_Text _levelCountText;
+    [SerializeField] private GameObject _nextLevelButton;
+    [SerializeField] private TMP_Text _climateText;
+    [SerializeField] private TMP_Text _styleText;
+    [SerializeField] private GameObject _switchToSandboxButton;
+
+
 
     void Awake()
     {
@@ -46,7 +55,12 @@ public class UIManager : MonoBehaviour
     {
         _gameModeText.text = mode.ToString();
         _levelCountText.text = levelData.LevelCount.ToString();
+        _climateText.text = levelData.LevelClimate.ToString();
+        _styleText.text = GetStylesText(levelData.LevelStyles);
+
         _levelCountText.gameObject.SetActive(levelData.LevelCount > 0);
+        _climateText.gameObject.SetActive(mode != LevelMode.Sandbox);
+        _styleText.gameObject.SetActive(mode != LevelMode.Sandbox);
 
         _saveButton.interactable = mode == LevelMode.Campaign;
         _saveAsButton.interactable = mode == LevelMode.Sandbox;
@@ -67,6 +81,7 @@ public class UIManager : MonoBehaviour
         _saveAsButton.interactable = true;
         _catalogButton.interactable = true;
         _clickInputManager.enabled = true;
+        _switchToSandboxButton.SetActive(false);
 
         _gameModeText.text = "Sandbox";
     }
@@ -96,6 +111,12 @@ public class UIManager : MonoBehaviour
     }
     private void ShowCatalog()
     {
+        if (PlacementManager.Instance.IsActive)
+        {
+            PlacementManager.Instance.CancelPlacementMode();
+        }
+
+        ForceCloseItemContextMenu();
         _catalogMenu.SetActive(true);
     }
 
@@ -103,6 +124,33 @@ public class UIManager : MonoBehaviour
     {
         _catalogButton.isOn = false;
         _catalogMenu.SetActive(false);
+    }
+
+    // If anything is selected, check if valid location, then either place it or delete it. 
+    // Guarantee the Item Selected Menu is hidden.
+    public void ForceCloseItemContextMenu()
+    {
+        if (_selectedItemMenu.DeselectCurrentItem())
+        {
+            _selectedItemMenu.Hide();
+        }
+        else
+        {
+            _selectedItemMenu.OnClickDeleteItem();
+        }
+    }
+
+    private string GetStylesText(List<Style> styles)
+    {
+        string result = "";
+        if (styles == null) { return result; }
+
+        foreach (var style in styles)
+        {
+            result += style.ToString() + ", ";
+        }
+
+        return result.TrimEnd(',', ' ');
     }
 
 }

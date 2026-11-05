@@ -13,13 +13,22 @@ public class ItemChild : MonoBehaviour, IClickable
 
     public void SetMesh(Mesh m)
     {
-        colliderMesh.sharedMesh = m;
-        itemMesh.mesh = m;
+        if (m != null)
+        {
+            colliderMesh.sharedMesh = m;
+            itemMesh.mesh = m;
+        }
     }
 
     public void SetMaterial(Material m)
     {
         _itemRenderer.material = m;
+    }
+
+    public void SetPathHeight()
+    {
+        // Drop the y value a tiny bit
+        itemMesh.transform.position = itemMesh.transform.position - (Vector3.up * .001f);
     }
 
 }

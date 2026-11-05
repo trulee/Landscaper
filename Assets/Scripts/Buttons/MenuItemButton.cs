@@ -15,7 +15,7 @@ public class MenuItemButton : MonoBehaviour
 
     public void OnClick()
     {
-        PlacementManager.Instance.StartPlacementMode(_itemData, false);
+        PlacementManager.Instance.StartPlacementMode(_itemData);
 
     }
 }

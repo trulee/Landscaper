@@ -180,6 +180,10 @@ public class ItemParent : MonoBehaviour
     public void OnSetPlacement()
     {
         SetFootprintVisibility(false);
+        if (_itemData.IsPath)
+        {
+            _itemChild.SetPathHeight();
+        }
         PlatformManager.Instance.AddItemToGrid(GetGridPosition(), this);
     }
 

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,6 +11,7 @@ public class LevelData : ScriptableObject
     public int LevelCount; // 0 if sandbox mode.
     public LevelSettingData levelSettings; // saved settings from if the level was completed before 
     public List<ItemSaveData> Items;
+    public List<ItemSaveData> Paths;
     public Climate LevelClimate;
     public List<Style> LevelStyles;
     // public List<LevelGoalBase> Goals;
@@ -22,6 +22,7 @@ public class LevelData : ScriptableObject
         LengthZ = 20;
         LevelCount = 0;
         Items = new();
+        Paths = new();
         // Goals = new();
         CustomName = "";
         levelSettings = new LevelSettingData();
@@ -34,6 +35,7 @@ public class LevelData : ScriptableObject
         LengthZ = 20;
         LevelCount = levelCount;
         Items = new();
+        Paths = new();
         // Goals = new();
         CustomName = "";
         levelSettings = new LevelSettingData();
@@ -53,6 +55,7 @@ public class LevelData : ScriptableObject
         copy.LevelStyles = LevelStyles;
 
         copy.Items = new();
+        copy.Paths = new();
 
         return copy;
     }

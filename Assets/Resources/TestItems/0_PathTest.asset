@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32691d6fb1f0541d39371534536f6158, type: 3}
+  m_Name: 0_PathTest
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  DisplayName: Dark Dirt Path
+  ItemID: testPath
+  LengthX: 1
+  LengthZ: 1
+  ItemPrefab: {fileID: 4719339332791009083, guid: 0bc44b23eb8df4594a77821dc80ec615, type: 3}
+  Sprite: {fileID: 0}
+  mesh: {fileID: 0}
+  Materials:
+  - {fileID: 2100000, guid: 794e58566b2614995b8ac37ffd08a60d, type: 2}
+  CanOverlap: 0
+  IsArch: 0
+  IsPath: 1
+  SafeClimates: 
+  Styles: 

@@ -8,6 +8,7 @@ public class LevelBuilder : MonoBehaviour
     public LevelData _levelData;
     [SerializeField] private GameObject _itemContainer;
     [SerializeField] private LightController _lightController;
+    [SerializeField] private SelectedItemMenu _selectedItemMenu;
     public ItemDatabase _itemDatabase;
 
     void Start()
@@ -57,14 +58,18 @@ public class LevelBuilder : MonoBehaviour
     // Update the current LevelData object
     private void SaveCurrentLevelState()
     {
-        _levelData.Items = GetAllItems();
+        UIManager.Instance.ForceCloseItemContextMenu();
+
+        _levelData.Items = GetAllItems(PlacementManager.Instance.GetItemContainer());
+        _levelData.Paths = GetAllItems(PlacementManager.Instance.GetPathContainer());
+
         _levelData.levelSettings.GridOn = PlatformManager.Instance.IsGridOn();
         _levelData.levelSettings.LightStyleIndex = _lightController.CurrentStateIndex;
     }
 
     private void LoadSavedItems()
     {
-        foreach (ItemSaveData saveData in _levelData.Items)
+        foreach (ItemSaveData saveData in _levelData.Items.Concat(_levelData.Paths))
         {
             ItemData itemData = _itemDatabase.GetItemFromID(saveData.ItemID);
             Vector3 pos = new(saveData.PositionX, saveData.PositionY, saveData.PositionZ);
@@ -77,12 +82,11 @@ public class LevelBuilder : MonoBehaviour
         }
     }
 
-    private List<ItemSaveData> GetAllItems()
+    private List<ItemSaveData> GetAllItems(GameObject container)
     {
         // TODO later handle nested items
         List<ItemSaveData> saveData = new();
-        // PlacementManager.Instance.GetItemContainer()
-        List<ItemParent> items = _itemContainer.GetComponentsInChildren<ItemParent>().ToList();
+        List<ItemParent> items = container.GetComponentsInChildren<ItemParent>().ToList();
         foreach (ItemParent i in items)
         {
             saveData.Add(new ItemSaveData(i));
