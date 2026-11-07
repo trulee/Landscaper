@@ -113,7 +113,15 @@ public class PlatformManager : MonoBehaviour
 
             PathMap.AddItemToGrid(pos, itemParent);
         }
-        else
+        if (itemParent.GetItemData().IsWater)
+        {
+            ItemParent maybeItem = ItemMap.GetItemAtLocation(pos);
+            if (maybeItem != null)
+            {
+                maybeItem.DeleteFromGarden();
+            }
+        }
+        if (!itemParent.GetItemData().IsPath || itemParent.GetItemData().IsWater)
         {
             ItemMap.AddItemToGrid(pos, itemParent);
         }
@@ -125,7 +133,7 @@ public class PlatformManager : MonoBehaviour
         {
             PathMap.RemoveItemFromGrid(itemParent);
         }
-        else
+        if (!itemParent.GetItemData().IsPath || itemParent.GetItemData().IsWater)
         {
             ItemMap.RemoveItemFromGrid(itemParent);
         }

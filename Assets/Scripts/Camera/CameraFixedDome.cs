@@ -43,7 +43,7 @@ public class InteriorCamera : MonoBehaviour
     {
         float horizontal = 0f;
         float vertical = 0f;
-        float zoom = 0f;
+        float zoom;
 
         if (Keyboard.current.leftArrowKey.isPressed)
             horizontal -= 1f;
@@ -55,10 +55,8 @@ public class InteriorCamera : MonoBehaviour
         if (Keyboard.current.downArrowKey.isPressed)
             vertical -= 1f;
 
-        if (Mouse.current.scroll.up.IsPressed())
-            zoom -= 1f;
-        if (Mouse.current.scroll.down.IsPressed())
-            zoom += 1f;
+        float scroll = Mouse.current.scroll.ReadValue().y;
+        zoom = Mathf.Clamp(-scroll, -1, 1);
 
         yaw += horizontal * rotationSpeed * Time.deltaTime % 360;
         pitch += vertical * rotationSpeed * Time.deltaTime;

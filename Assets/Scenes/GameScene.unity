@@ -243,7 +243,7 @@ MonoBehaviour:
   _terrainPlane: {fileID: 1067596729}
   _grid: {fileID: 1634021666}
   _cameraFocus: {fileID: 654774269}
-  _platform: {fileID: 172209030}
+  _platform: {fileID: 172209024}
   _pathPlacementManager: {fileID: 368638163}
 --- !u!1 &107722386
 GameObject:
@@ -4393,7 +4393,7 @@ MonoBehaviour:
   focusTargetOffset: {x: 0, y: 2, z: 0}
   distance: 30
   rotationSpeed: 90
-  zoomSpeed: 10
+  zoomSpeed: 5
   moveSmoothing: 10
   minDistance: 5
   maxDistance: 50

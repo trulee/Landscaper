@@ -15,6 +15,7 @@ public class ItemData : ScriptableObject
     public bool CanOverlap; // true if this object can share grid space with other items.
     public bool IsArch; // Arches only occupy their first and last square 
     public bool IsPath;
+    public bool IsWater;
     public List<Climate> SafeClimates;
     public List<Style> Styles;
 
