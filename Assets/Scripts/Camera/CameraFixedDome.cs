@@ -1,10 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// 
 /// Places the camera on the upper hemisphere around a target.
 /// Arrow keys rotate the camera while maintaining a fixed distance.
-/// 
 public class InteriorCamera : MonoBehaviour
 {
     public Transform focusTarget;
@@ -14,7 +12,7 @@ public class InteriorCamera : MonoBehaviour
     public float zoomSpeed; // meters per second, def 10
     public float moveSmoothing = 10f;
 
-    [Header("Pitch Limits")]
+    [Header("Distance Limits")]
     public float minDistance;
     public float maxDistance;
 

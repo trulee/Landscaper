@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 0_PathTest
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   DisplayName: Dark Dirt Path
-  ItemID: testPath
+  ItemID: testPath1
   LengthX: 1
   LengthZ: 1
   ItemPrefab: {fileID: 4719339332791009083, guid: 0bc44b23eb8df4594a77821dc80ec615, type: 3}

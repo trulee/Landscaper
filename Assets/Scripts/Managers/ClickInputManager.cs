@@ -18,7 +18,7 @@ public class ClickInputManager : MonoBehaviour
 
     void Update()
     {
-        // 1. Only run logic if the left mouse button was clicked THIS frame
+        // 1. Only run logic if the left mouse button was clicked THIS frame and PlacementManager is not active
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !placementManager.IsActive)
         {
             // 2. Performance & UX Check: Don't select objects if the player is clicking on UI

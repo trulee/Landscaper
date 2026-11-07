@@ -2,22 +2,24 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
 
 public class PlatformManager : MonoBehaviour
 {
     public static PlatformManager Instance { get; private set; }
-    [SerializeField] private int LengthX;
-    [SerializeField] private int LengthY;
+    [SerializeField] private LayerMask layerMask; // Surface. Use to find the point on the terrain that the mouse is pointing to.
     [SerializeField] private GameObject _visibleGrid;
     [SerializeField] private GameObject _terrainPlane; // Plane has pivot in center instead of corner, so i have to move it separately
+    [SerializeField] private Grid _grid;
 
     [SerializeField] private GameObject _cameraFocus;
-    [SerializeField] private PolyShape _platform;
+    [SerializeField] private GameObject _platform;
+    [SerializeField] private PathPlacementManager _pathPlacementManager;
+
     private LevelData _levelData;
     public GridMap ItemMap = new();
     public GridMap PathMap = new();
-    public Dictionary<Vector3, GridData> gridState = new(); // Stores occupied blocks of the grid
 
     void Awake()
     {
@@ -41,13 +43,12 @@ public class PlatformManager : MonoBehaviour
 
         _platform.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f); // default scale is 10x10 grid
         _terrainPlane.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f);
-
     }
 
     [ContextMenu("Print grid")]
     public void CustomPrintGrid()
     {
-        foreach (Vector3 pos in gridState.Keys)
+        foreach (Vector3 pos in ItemMap.gridState.Keys)
         {
             Debug.Log(pos);
         }
@@ -71,7 +72,32 @@ public class PlatformManager : MonoBehaviour
         }
         else
         {
-            return ItemMap.IsPositionAvailable(pos, itemParent, _levelData);
+            return ItemMap.IsPositionAvailable(pos, itemParent);
+        }
+    }
+
+    // Returns the space on the grid that the mouse is over, bottom center of the grid cell (0.5, 0, 0.5). Null if mouse is not over terrain
+    public Vector3? GetMouseToTerrainGridCenter()
+    {
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(mousePosition);
+        Vector3 offsetFromCenter = new(0, _grid.cellSize.y / 2f, 0);
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
+        {
+            Vector3 gridPoint = _grid.GetCellCenterWorld(_grid.WorldToCell(hit.point)) - offsetFromCenter;
+            // Clamp to terrain
+            if (!IsPointOnTerrain(gridPoint))
+            {
+                gridPoint.x = Mathf.Clamp(gridPoint.x, 0, _levelData.LengthX - (_grid.cellSize.x / 2f));
+                gridPoint.z = Mathf.Clamp(gridPoint.z, 0, _levelData.LengthZ - (_grid.cellSize.z / 2f));
+            }
+            gridPoint.Scale(new Vector3(1, 0, 1));
+
+            return gridPoint;
+        }
+        else
+        {
+            return null;
         }
     }
 
@@ -82,7 +108,6 @@ public class PlatformManager : MonoBehaviour
             ItemParent maybePath = PathMap.GetItemAtLocation(pos);
             if (maybePath != null)
             {
-                Debug.Log("delete existing path");
                 maybePath.DeleteFromGarden();
             }
 
@@ -104,6 +129,19 @@ public class PlatformManager : MonoBehaviour
         {
             ItemMap.RemoveItemFromGrid(itemParent);
         }
+    }
+
+    public void RemoveFromItemsPathArea(Vector2 startCell, Vector2 endCell)
+    {
+        PathMap.DeleteAllFromSelection(startCell, endCell);
+    }
+
+    public bool IsPointOnTerrain(Vector3 position)
+    {
+        return position.x < _levelData.LengthX &&
+               position.z < _levelData.LengthZ &&
+               position.x >= 0 &&
+               position.z >= 0;
     }
 
 }

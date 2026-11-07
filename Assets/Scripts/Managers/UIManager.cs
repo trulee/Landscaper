@@ -95,7 +95,7 @@ public class UIManager : MonoBehaviour
     // Called by Inspector for grid toggle
     public void ToggleButtonOpacity(Toggle toggle)
     {
-        toggle.GetComponent<Image>().color = toggle.GetComponent<Image>().color.WithAlpha(toggle.isOn ? 1f : 0.5f);
+        // toggle.GetComponent<Image>().color = toggle.GetComponent<Image>().color.WithAlpha(toggle.isOn ? 1f : 0.5f);
     }
 
     public void OnClickCatalogToggle()

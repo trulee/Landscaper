@@ -14,15 +14,13 @@ public class PlacementManager : MonoBehaviour
     private ItemData _selectedData;
     private GameObject _currentPreviewObject;
     [SerializeField] private LayerMask layerMask; // Terrain. Use to find the point on the terrain that the mouse is pointing to.
-    [SerializeField] private LayerMask _placementBlockers; // Layers that block placement (buildings, items, etc.)
+    [SerializeField] private LayerMask _placementBlockers; // Layers that block placement (water etc.)
 
     [SerializeField] private GameObject _itemContainer;
     [SerializeField] private GameObject _pathContainer;
     [SerializeField] private PathPlacementManager _pathPlacementManager;
 
     public Grid _grid;
-    private float _rotation_speed = 1.5f;
-    private bool _currentPlacementValid = true;
 
     void Awake()
     {
@@ -104,7 +102,6 @@ public class PlacementManager : MonoBehaviour
     {
         _currentPreviewObject.GetComponent<ItemParent>().SetFootprintMaterial(isValid);
         // if (_currentPlacementValid == isValid) return;
-
         // _currentPlacementValid = isValid;
         // Material materialToUse = isValid ? _previewMaterial : _previewMaterialInvalid;
         // List<Renderer> renderers = _currentPreviewObject.GetComponentsInChildren<Renderer>().ToList();
@@ -120,14 +117,10 @@ public class PlacementManager : MonoBehaviour
         if (IsActive && !EventSystem.current.IsPointerOverGameObject())
         {
             // Get mouse coordinates in world
-            Vector2 mousePosition = Mouse.current.position.ReadValue();
-            Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-            Vector3 offsetFromCenter = new(0, _grid.cellSize.y / 2f, 0);
-            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
+            Vector3? maybeGridPoint = PlatformManager.Instance.GetMouseToTerrainGridCenter();
+            if (maybeGridPoint != null)
             {
-                Vector3 gridPoint = _grid.GetCellCenterWorld(_grid.WorldToCell(hit.point)) - offsetFromCenter;
-                if (gridPoint.y < 0) { gridPoint.Scale(new Vector3(1, 0, 1)); }
-
+                Vector3 gridPoint = (Vector3)maybeGridPoint;
                 // Move the preview object to the hit point
                 bool isValid = false;
                 if (_currentPreviewObject != null)
@@ -175,7 +168,11 @@ public class PlacementManager : MonoBehaviour
                         if (Keyboard.current.shiftKey.isPressed)
                         {
                             PlacementPostProcessing(_currentPreviewObject);
+                            float rotation = _currentPreviewObject.GetComponent<ItemParent>().GetRotation();
+                            // Create another item when shift is being held
                             CreatePreviewItem();
+                            // Set to match rotation
+                            _currentPreviewObject.GetComponent<ItemParent>().SetRotation(rotation);
                         }
                         else
                         {

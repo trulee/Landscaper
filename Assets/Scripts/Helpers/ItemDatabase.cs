@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
-using System;
 
 public class ItemDatabase
 {
@@ -18,6 +17,10 @@ public class ItemDatabase
             if (item != null && !registryDict.ContainsKey(item.ItemID))
             {
                 registryDict.Add(item.ItemID, item);
+            }
+            else
+            {
+                Debug.LogError("Item Database error: Duplicate or null item found in registry. ItemID: " + item?.ItemID);
             }
         }
     }

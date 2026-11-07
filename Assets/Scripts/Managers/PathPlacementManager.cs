@@ -8,7 +8,6 @@ public class PathPlacementManager : MonoBehaviour
 {
     [SerializeField] private GameObject _pathContainer;
     [SerializeField] private LayerMask layerMask; // Terrain. Use to find the point on the terrain that the mouse is pointing to.
-    [SerializeField] private GridMap _gridData;
     [SerializeField] private GameObject _deletionHighlightObject;
     private ItemData _selectedData;
 
@@ -69,12 +68,12 @@ public class PathPlacementManager : MonoBehaviour
 
     void Update()
     {
-        if (IsPlacementActive && Mouse.current.leftButton.isPressed)
+        if ((IsPlacementActive || IsDeletionActive) && Mouse.current.leftButton.isPressed)
         {
             // Get mouse coordinates in world 
             Vector2 mousePosition = Mouse.current.position.ReadValue();
             Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-            Vector3 offsetFromCenter = new(0, _grid.cellSize.y / 2f, 0);
+            Vector3 offsetFromCenter = new(_grid.cellSize.x / 2f, _grid.cellSize.y / 2f, _grid.cellSize.z / 2f);
             if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
             {
                 Vector3 gridPoint = _grid.GetCellCenterWorld(_grid.WorldToCell(hit.point)) - offsetFromCenter;
@@ -82,10 +81,14 @@ public class PathPlacementManager : MonoBehaviour
                 if (_endCell != newEndCell)
                 {
                     _endCell = newEndCell;
-                    // create new tiles
-
-                    // update preview
-                    UpdateSelectionPreview();
+                    if (IsPlacementActive)
+                    {
+                        UpdateSelectionPreview();
+                    }
+                    else if (IsDeletionActive)
+                    {
+                        UpdateDeletionPreview();
+                    }
                 }
             }
 
@@ -98,16 +101,11 @@ public class PathPlacementManager : MonoBehaviour
 
             FinishSelection();
         }
-        else if (IsDeletionActive)
+        else if (IsDeletionActive && !Mouse.current.leftButton.isPressed)
         {
-            if (Mouse.current.leftButton.isPressed)
-            {
-                UpdateDeletionPreview();
-            }
-            else
-            {
-                FinishDeletion();
-            }
+            Debug.Log("Mouse up");
+            IsDeletionActive = false;
+            FinishDeletion();
         }
     }
     private void UpdateTilePreviewCount(int total)
@@ -151,7 +149,29 @@ public class PathPlacementManager : MonoBehaviour
 
     private void UpdateDeletionPreview()
     {
+        int minX = (int)Mathf.Min(_startCell.x, _endCell.x);
+        int maxX = (int)Mathf.Max(_startCell.x, _endCell.x);
 
+        int minZ = (int)Mathf.Min(_startCell.y, _endCell.y);
+        int maxZ = (int)Mathf.Max(_startCell.y, _endCell.y);
+
+        // Get center of selection area
+        Vector3 center = new(
+            ((_startCell.x + _endCell.x) / 2f) + 0.5f,
+            0.001f,
+            ((_startCell.y + _endCell.y) / 2f) + 0.5f
+            );
+
+        // Move deletion highlight to center
+        _deletionHighlightObject.transform.position = center;
+
+        // Scale deletion highlight to cover entire area
+        Vector3 scale = new Vector3(
+            Mathf.Abs(maxX - minX) + 1,
+            1,
+            Mathf.Abs(maxZ - minZ) + 1
+            );
+        _deletionHighlightObject.transform.localScale = scale;
     }
 
     private void FinishSelection()
@@ -176,7 +196,9 @@ public class PathPlacementManager : MonoBehaviour
 
     private void FinishDeletion()
     {
-        _gridData.DeleteAllFromSelection(_startCell, _endCell);
+        PlatformManager.Instance.RemoveFromItemsPathArea(_startCell, _endCell);
+        _deletionHighlightObject.SetActive(false);
+        _deletionHighlightObject.transform.localScale = Vector3.one;
     }
 
     private Vector3 GridToWorldPosition(int x, int z)
@@ -189,4 +211,5 @@ public class PathPlacementManager : MonoBehaviour
         ItemParent placedItemParent = placedObject.GetComponent<ItemParent>();
         placedItemParent.OnSetPlacement();
     }
+
 }
