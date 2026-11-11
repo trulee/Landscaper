@@ -51,6 +51,10 @@ public class LevelBuilder : MonoBehaviour
     {
         _levelData = _levelData.GenDeepCopy();
         SaveCurrentLevelState();
+        if (_levelData.CustomName == "")
+        {
+            _levelData.CustomName = $"My Level {_levelData.LevelCount}";
+        }
         LevelTransitionManager.Instance.AddSavedCreation(_levelData);
         UIManager.Instance.EnableSaveButton();
     }
@@ -93,6 +97,11 @@ public class LevelBuilder : MonoBehaviour
         }
 
         return saveData;
+    }
+
+    public void SaveCreationTitle(string arg)
+    {
+        _levelData.CustomName = arg;
     }
 
 

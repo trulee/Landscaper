@@ -26,6 +26,7 @@ public class UIManager : MonoBehaviour
 
     [Header("Level Info Panel")]
     [SerializeField] private TMP_Text _gameModeText;
+    [SerializeField] private TMP_InputField _gameModeInput;
     [SerializeField] private TMP_Text _levelCountText;
     [SerializeField] private GameObject _nextLevelButton;
     [SerializeField] private TMP_Text _climateText;
@@ -53,7 +54,9 @@ public class UIManager : MonoBehaviour
     // Called when scene is loaded by LevelBuilder
     public void SetLevelData(LevelMode mode, LevelData levelData)
     {
-        _gameModeText.text = mode.ToString();
+        _gameModeInput.text = levelData.CustomName == "" ? mode.ToString() : levelData.CustomName;
+        _gameModeInput.interactable = mode != LevelMode.Campaign;
+
         _levelCountText.text = levelData.LevelCount.ToString();
         _climateText.text = levelData.LevelClimate.ToString();
         _styleText.text = GetStylesText(levelData.LevelStyles);
@@ -83,7 +86,6 @@ public class UIManager : MonoBehaviour
         _clickInputManager.enabled = true;
         _switchToSandboxButton.SetActive(false);
 
-        _gameModeText.text = "Sandbox";
     }
 
     // Called in Sandbox mode after a new creation is saved
@@ -152,5 +154,7 @@ public class UIManager : MonoBehaviour
 
         return result.TrimEnd(',', ' ');
     }
+
+
 
 }

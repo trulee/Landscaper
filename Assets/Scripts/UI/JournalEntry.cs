@@ -11,7 +11,7 @@ public class JournalEntry : MonoBehaviour
     public void SetData(LevelData data)
     {
         _levelData = data;
-        labelText.text = $"Level {data.LevelCount}";
+        labelText.text = data.CustomName;
     }
 
     public void OnClick()

@@ -76,15 +76,14 @@ public class PlatformManager : MonoBehaviour
         }
     }
 
-    // Returns the space on the grid that the mouse is over, bottom center of the grid cell (0.5, 0, 0.5). Null if mouse is not over terrain
+    // Returns the space on the grid that the mouse is over, bottom center of the grid cell (0.5, 0, 0.5). Null if mouse is not over terrain.
+    // Used for placing items and paths
     public Vector3? GetMouseToTerrainGridCenter()
     {
-        Vector2 mousePosition = Mouse.current.position.ReadValue();
-        Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-        Vector3 offsetFromCenter = new(0, _grid.cellSize.y / 2f, 0);
-        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
+        Vector3? hitPoint = GetMouseToTerrain();
+        if (hitPoint != null)
         {
-            Vector3 gridPoint = _grid.GetCellCenterWorld(_grid.WorldToCell(hit.point)) - offsetFromCenter;
+            Vector3 gridPoint = _grid.GetCellCenterWorld(_grid.WorldToCell(hitPoint.Value));
             // Clamp to terrain
             if (!IsPointOnTerrain(gridPoint))
             {
@@ -100,6 +99,21 @@ public class PlatformManager : MonoBehaviour
             return null;
         }
     }
+
+    public Vector3? GetMouseToTerrain()
+    {
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(mousePosition);
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
+        {
+            return hit.point;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
 
     public void AddItemToGrid(Vector3 pos, ItemParent itemParent)
     {

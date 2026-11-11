@@ -19,6 +19,7 @@ public class PlacementManager : MonoBehaviour
     [SerializeField] private GameObject _itemContainer;
     [SerializeField] private GameObject _pathContainer;
     [SerializeField] private PathPlacementManager _pathPlacementManager;
+    [SerializeField] public FencePlacementManager _fencePlacementManager;
 
     public Grid _grid;
 

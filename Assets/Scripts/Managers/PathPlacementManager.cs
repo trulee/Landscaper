@@ -16,7 +16,6 @@ public class PathPlacementManager : MonoBehaviour
     public bool IsPlacementActive = false;
     public bool IsDeletionActive = false;
 
-
     private List<GameObject> _previewObjects = new();
     public Vector2 _startCell;
     public Vector2 _endCell;

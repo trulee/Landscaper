@@ -16,6 +16,7 @@ public class ItemData : ScriptableObject
     public bool IsArch; // Arches only occupy their first and last square 
     public bool IsPath;
     public bool IsWater;
+    public bool IsFence;
     public List<Climate> SafeClimates;
     public List<Style> Styles;
 

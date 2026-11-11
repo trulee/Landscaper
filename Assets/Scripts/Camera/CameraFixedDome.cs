@@ -28,6 +28,8 @@ public class InteriorCamera : MonoBehaviour
     public float yaw = 270f;
     public float pitch = 5f;
 
+    private bool isEnabled = true;
+
     void Start()
     {
         if (focusTarget == null)
@@ -41,6 +43,11 @@ public class InteriorCamera : MonoBehaviour
 
     void Update()
     {
+        if (!isEnabled)
+        {
+            return;
+        }
+
         float horizontal = 0f;
         float vertical = 0f;
         float zoom;
@@ -88,6 +95,12 @@ public class InteriorCamera : MonoBehaviour
             moveSmoothing * Time.deltaTime);
 
         transform.LookAt(focusTarget.position + focusTargetOffset);
+    }
+
+    // Since the camera is moved by keyboard, use this to disable it when the keyboard should be used by other stuff
+    public void SetCameraControlListener(bool enabled)
+    {
+        isEnabled = enabled;
     }
 }
 
