@@ -95,14 +95,12 @@ public class PathPlacementManager : MonoBehaviour
         }
         else if (IsPlacementActive && !Mouse.current.leftButton.isPressed)
         {
-            Debug.Log("Mouse up");
             IsPlacementActive = false;
 
             FinishSelection();
         }
         else if (IsDeletionActive && !Mouse.current.leftButton.isPressed)
         {
-            Debug.Log("Mouse up");
             IsDeletionActive = false;
             FinishDeletion();
         }

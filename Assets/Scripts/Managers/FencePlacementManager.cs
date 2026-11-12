@@ -21,8 +21,6 @@ public class FencePlacementManager : MonoBehaviour
     private Quaternion HorizontalAngle = Quaternion.identity;
     private Quaternion VerticalAngle = Quaternion.Euler(new Vector3(0, -90, 0));
 
-
-
     public void StartSelectionMode(ItemData itemData)
     {
         IsPointSelection = true;
@@ -90,25 +88,7 @@ public class FencePlacementManager : MonoBehaviour
 
     void Update()
     {
-        if (IsPlacementActive || IsDeletionActive)
-        {
-            Vector3? point = GetEndPoint();
-            if (point != null)
-            {
-                VertexSelectHighlight.transform.position = point.Value;
-                _endPoint = point.Value;
-                if (IsPlacementActive)
-                {
-                    UpdateSelectionPreview();
-                }
-            }
-
-            if (Mouse.current.leftButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
-            {
-                FinishSelection();
-            }
-        }
-        else if (IsPointSelection)
+        if (IsPointSelection)
         {
             Vector3? point = MouseToGridPoint();
             if (point != null)
@@ -133,65 +113,39 @@ public class FencePlacementManager : MonoBehaviour
                     StartCoroutine(EndPlacementMode());
                 }
             }
-
+        }
+        else if ((IsPlacementActive || IsDeletionActive) && Mouse.current.leftButton.isPressed)
+        {
+            Vector3? point = GetEndPoint();
+            if (point != null)
+            {
+                VertexSelectHighlight.transform.position = point.Value;
+                _endPoint = point.Value;
+                if (IsPlacementActive)
+                {
+                    UpdateSelectionPreview();
+                }
+                else
+                {
+                    UpdateDeletionPreview();
+                }
+            }
+        }
+        else if ((IsPlacementActive || IsDeletionActive) && !Mouse.current.leftButton.isPressed)
+        {
+            if (IsPlacementActive)
+            {
+                FinishSelection();
+            }
+            else
+            {
+                FinishDeletion();
+            }
         }
 
         if (Mouse.current.rightButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
         {
             StartCoroutine(EndPlacementMode());
-        }
-    }
-
-    private void FinishSelection()
-    {
-        foreach (var fence in _previewObjects)
-        {
-            if (!fence.activeSelf)
-            {
-                Destroy(fence);
-            }
-        }
-
-        // Reset state
-        SetPlacementPending();
-        StartSelectionMode(_currentItemData);
-    }
-
-
-    // Round to the corners of the grid
-    private Vector3? MouseToGridPoint()
-    {
-        Vector3? hitPoint = PlatformManager.Instance.GetMouseToTerrain();
-        if (hitPoint != null)
-        {
-            return new Vector3(Mathf.RoundToInt(hitPoint.Value.x), 0, Mathf.RoundToInt(hitPoint.Value.z));
-        }
-        else
-        {
-            return null;
-        }
-    }
-
-    private Vector3? GetEndPoint()
-    {
-        Vector3? hitPoint = PlatformManager.Instance.GetMouseToTerrain();
-        if (hitPoint != null)
-        {
-            int mouseX = Mathf.RoundToInt(hitPoint.Value.x);
-            int mouseZ = Mathf.RoundToInt(hitPoint.Value.z);
-            if (Mathf.Abs(mouseX - _startPoint.x) > Mathf.Abs(mouseZ - _startPoint.z))
-            {
-                return new(mouseX, 0, _startPoint.z);
-            }
-            else
-            {
-                return new(_startPoint.x, 0, mouseZ);
-            }
-
-        }
-        else
-        {
-            return null;
         }
     }
 
@@ -233,6 +187,69 @@ public class FencePlacementManager : MonoBehaviour
         for (int i = index; i < _previewObjects.Count; i++)
         {
             _previewObjects[i].SetActive(false);
+        }
+    }
+
+    private void UpdateDeletionPreview()
+    {
+
+    }
+
+    private void FinishSelection()
+    {
+        foreach (var fence in _previewObjects)
+        {
+            if (!fence.activeSelf)
+            {
+                Destroy(fence);
+            }
+        }
+
+        // Reset state
+        SetPlacementPending();
+        StartSelectionMode(_currentItemData);
+    }
+
+    private void FinishDeletion()
+    {
+
+    }
+
+
+    // Round to the corners of the grid
+    private Vector3? MouseToGridPoint()
+    {
+        Vector3? hitPoint = PlatformManager.Instance.GetMouseToTerrain();
+        if (hitPoint != null)
+        {
+            return new Vector3(Mathf.RoundToInt(hitPoint.Value.x), 0, Mathf.RoundToInt(hitPoint.Value.z));
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    private Vector3? GetEndPoint()
+    {
+        Vector3? hitPoint = PlatformManager.Instance.GetMouseToTerrain();
+        if (hitPoint != null)
+        {
+            int mouseX = Mathf.RoundToInt(hitPoint.Value.x);
+            int mouseZ = Mathf.RoundToInt(hitPoint.Value.z);
+            if (Mathf.Abs(mouseX - _startPoint.x) > Mathf.Abs(mouseZ - _startPoint.z))
+            {
+                return new(mouseX, 0, _startPoint.z);
+            }
+            else
+            {
+                return new(_startPoint.x, 0, mouseZ);
+            }
+
+        }
+        else
+        {
+            return null;
         }
     }
 

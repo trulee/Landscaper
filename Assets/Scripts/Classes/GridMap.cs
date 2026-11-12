@@ -25,6 +25,7 @@ public class GridMap
             gridState.TryGetValue(p, out GridData d);
             if (d != null)
             {
+                // If item is already there, replace it (this is only meant to be used for paths)
                 d.Item = itemParent;
             }
             else

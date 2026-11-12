@@ -65,33 +65,6 @@ public class ItemParent : MonoBehaviour
         }
     }
 
-    private Vector3 GetRotatedGridPoint(bool clockwise)
-    {
-        float currentRotation = transform.rotation.eulerAngles.y;
-        if (currentRotation == 0)
-        {
-            return clockwise ? Vector3.forward : Vector3.right;
-        }
-        else if (currentRotation == 90)
-        {
-            return clockwise ? Vector3.right : Vector3.back;
-
-        }
-        else if (currentRotation == 180)
-        {
-            return clockwise ? Vector3.back : Vector3.left;
-
-        }
-        else if (currentRotation == 270 || currentRotation == -90)
-        {
-            return clockwise ? Vector3.left : Vector3.forward;
-        }
-        else
-        {
-            return Vector3.zero;
-        }
-    }
-
     public List<Vector3> GetGridPositionsOccupiedByObject(Vector3 pos)
     {
         // position may be center of square, so floor both coordinates 

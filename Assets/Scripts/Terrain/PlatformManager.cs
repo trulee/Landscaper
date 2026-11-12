@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
 
+// Manager for the terrain platform itself. Handles storing locations for each item/path
 public class PlatformManager : MonoBehaviour
 {
     public static PlatformManager Instance { get; private set; }
@@ -18,8 +19,11 @@ public class PlatformManager : MonoBehaviour
     [SerializeField] private PathPlacementManager _pathPlacementManager;
 
     private LevelData _levelData;
+
+    // A map for each type of object. Water gets placed in both ItemMap and PathMap
     public GridMap ItemMap = new();
     public GridMap PathMap = new();
+    public GridMap FenceMap = new();
 
     void Awake()
     {
@@ -70,8 +74,14 @@ public class PlatformManager : MonoBehaviour
         {
             return true;
         }
+        else if (itemParent.GetItemData().IsFence)
+        {
+            // TODO check item map
+            return FenceMap.IsPositionAvailable(pos, itemParent);
+        }
         else
         {
+            // TODO check fence map
             return ItemMap.IsPositionAvailable(pos, itemParent);
         }
     }
@@ -127,6 +137,8 @@ public class PlatformManager : MonoBehaviour
 
             PathMap.AddItemToGrid(pos, itemParent);
         }
+
+        // If placing water, remove any objects blocking it
         if (itemParent.GetItemData().IsWater)
         {
             ItemParent maybeItem = ItemMap.GetItemAtLocation(pos);
@@ -135,12 +147,19 @@ public class PlatformManager : MonoBehaviour
                 maybeItem.DeleteFromGarden();
             }
         }
-        if (!itemParent.GetItemData().IsPath || itemParent.GetItemData().IsWater)
+
+        if (!itemParent.GetItemData().IsFence && (!itemParent.GetItemData().IsPath || itemParent.GetItemData().IsWater))
         {
             ItemMap.AddItemToGrid(pos, itemParent);
         }
+
+        if (itemParent.GetItemData().IsFence)
+        {
+            FenceMap.AddItemToGrid(pos, itemParent);
+        }
     }
 
+    // Does not delete GameObject, just removes it from the grid
     public void RemoveItemFromGrid(ItemParent itemParent)
     {
         if (itemParent.GetItemData().IsPath)

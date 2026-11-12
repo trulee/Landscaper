@@ -6,9 +6,14 @@ public class ItemChild : MonoBehaviour, IClickable
     [SerializeField] private MeshCollider colliderMesh;
     [SerializeField] private MeshFilter itemMesh;
     [SerializeField] private MeshRenderer _itemRenderer;
+
+    // TODO placement mode for fence or path is on, disable this
     public void OnClick()
     {
-        UIManager.Instance.OpenSelectedItemView(_itemParent);
+        if (!_itemParent.GetItemData().IsPath)
+        {
+            UIManager.Instance.OpenSelectedItemView(_itemParent);
+        }
     }
 
     public void SetMesh(Mesh m)
