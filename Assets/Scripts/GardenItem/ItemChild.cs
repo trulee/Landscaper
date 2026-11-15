@@ -10,7 +10,7 @@ public class ItemChild : MonoBehaviour, IClickable
     // TODO placement mode for fence or path is on, disable this
     public void OnClick()
     {
-        if (!_itemParent.GetItemData().IsPath)
+        if (!_itemParent.GetItemData().IsFloor())
         {
             UIManager.Instance.OpenSelectedItemView(_itemParent);
         }

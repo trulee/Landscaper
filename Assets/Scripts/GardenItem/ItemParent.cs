@@ -67,13 +67,17 @@ public class ItemParent : MonoBehaviour
 
     public List<Vector3> GetGridPositionsOccupiedByObject(Vector3 pos)
     {
-        // position may be center of square, so floor both coordinates 
-        pos = new Vector3(Mathf.Floor(pos.x), 0, Mathf.Floor(pos.z));
-
         List<Vector3> result = new();
         if (GetItemData().CanOverlap)
         {
             // return empty because this object doesn't take up any space
+            return result;
+        }
+
+        if (GetItemData().IsWall())
+        {
+            pos.y = transform.rotation == Quaternion.identity ? 0 : 1;
+            result.Add(pos);
             return result;
         }
 
@@ -153,7 +157,7 @@ public class ItemParent : MonoBehaviour
     public void OnSetPlacement()
     {
         SetFootprintVisibility(false);
-        if (_itemData.IsPath)
+        if (_itemData.IsFloor())
         {
             _itemChild.SetPathHeight();
         }

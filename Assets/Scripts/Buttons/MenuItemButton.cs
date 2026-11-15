@@ -15,14 +15,6 @@ public class MenuItemButton : MonoBehaviour
 
     public void OnClick()
     {
-        if (_itemData.IsFence)
-        {
-            PlacementManager.Instance._fencePlacementManager.StartSelectionMode(_itemData);
-            PlacementManager.Instance._fencePlacementManager.SetPlacementPending();
-        }
-        else
-        {
-            PlacementManager.Instance.StartPlacementMode(_itemData);
-        }
+        PlacementManager.Instance.StartPlacementMode(_itemData);
     }
 }

@@ -113,7 +113,7 @@ public class UIManager : MonoBehaviour
     }
     private void ShowCatalog()
     {
-        if (PlacementManager.Instance.IsActive)
+        if (PlacementManager.Instance.IsActive())
         {
             PlacementManager.Instance.CancelPlacementMode();
         }

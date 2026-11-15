@@ -22,8 +22,6 @@ MonoBehaviour:
   Materials: []
   CanOverlap: 0
   IsArch: 0
-  IsPath: 0
-  IsWater: 0
-  IsFence: 0
+  Category: 1
   SafeClimates: 
   Styles: 01000000

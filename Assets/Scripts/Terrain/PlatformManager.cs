@@ -49,7 +49,6 @@ public class PlatformManager : MonoBehaviour
         _terrainPlane.transform.localScale = new(levelData.LengthX / 10f, 1, levelData.LengthZ / 10f);
     }
 
-    [ContextMenu("Print grid")]
     public void CustomPrintGrid()
     {
         foreach (Vector3 pos in ItemMap.gridState.Keys)
@@ -70,21 +69,90 @@ public class PlatformManager : MonoBehaviour
 
     public bool IsPositionAvailable(Vector3 pos, ItemParent itemParent)
     {
-        if (itemParent.GetItemData().IsPath)
+        if (itemParent.GetItemData().IsFloor())
         {
             return true;
         }
-        else if (itemParent.GetItemData().IsFence)
+        else if (itemParent.GetItemData().IsWall())
         {
-            // TODO check item map
-            return FenceMap.IsPositionAvailable(pos, itemParent);
+            // Check if an item is blocking the edge that the fence is on
+            return ItemMap.IsEdgeAvailable(pos, itemParent.transform.rotation == Quaternion.identity);
         }
-        else
+        else if (itemParent.GetItemData().IsItem())
         {
             // TODO check fence map
             return ItemMap.IsPositionAvailable(pos, itemParent);
         }
+
+        return true;
     }
+
+    public void AddItemToGrid(Vector3 pos, ItemParent itemParent)
+    {
+        if (itemParent.GetItemData().IsFloor())
+        {
+            ItemParent maybePath = PathMap.GetItemAtLocation(pos);
+            if (maybePath != null)
+            {
+                maybePath.DeleteFromGarden();
+            }
+
+            PathMap.AddItemToGrid(pos, itemParent);
+        }
+
+        // If placing water, remove any objects blocking it
+        if (itemParent.GetItemData().IsWater())
+        {
+            ItemParent maybeItem = ItemMap.GetItemAtLocation(pos);
+            if (maybeItem != null)
+            {
+                maybeItem.DeleteFromGarden();
+            }
+        }
+
+        if (!itemParent.GetItemData().IsWall() && (!itemParent.GetItemData().IsFloor() || itemParent.GetItemData().IsWater()))
+        {
+            ItemMap.AddItemToGrid(pos, itemParent);
+        }
+
+        if (itemParent.GetItemData().IsWall())
+        {
+            ItemParent maybeWall = FenceMap.GetItemAtLocation(itemParent.GetGridPositionsOccupiedByObject(pos).First());
+            if (maybeWall != null)
+            {
+                maybeWall.DeleteFromGarden();
+            }
+            FenceMap.AddItemToGrid(pos, itemParent);
+        }
+    }
+
+    // Does not delete GameObject, just removes it from the grid
+    public void RemoveItemFromGrid(ItemParent itemParent)
+    {
+        if (itemParent.GetItemData().IsFloor())
+        {
+            PathMap.RemoveItemFromGrid(itemParent);
+        }
+        if (itemParent.GetItemData().IsItem() || itemParent.GetItemData().IsWater())
+        {
+            ItemMap.RemoveItemFromGrid(itemParent);
+        }
+        if (itemParent.GetItemData().IsWall())
+        {
+            FenceMap.RemoveItemFromGrid(itemParent);
+        }
+    }
+
+    public void RemoveFromItemsPathArea(Vector3 startCell, Vector3 endCell)
+    {
+        PathMap.DeleteAllFromSelection(startCell, endCell);
+    }
+
+    public void RemoveFence(Vector3 startPoint, Vector3 endPoint)
+    {
+        FenceMap.DeleteFencesFromSelection(startPoint, endPoint);
+    }
+
 
     // Returns the space on the grid that the mouse is over, bottom center of the grid cell (0.5, 0, 0.5). Null if mouse is not over terrain.
     // Used for placing items and paths
@@ -110,6 +178,25 @@ public class PlatformManager : MonoBehaviour
         }
     }
 
+    // Bottom left cell is (0,0,0)
+    public Vector3? GetMouseToTerrainGridCell()
+    {
+        Vector3? v = GetMouseToTerrainGridCenter();
+        if (v == null)
+        {
+            return null;
+        }
+        else
+        {
+            return GetTerrainCell(v.Value);
+        }
+    }
+
+    private Vector3 GetTerrainCell(Vector3 v)
+    {
+        return new Vector3(Mathf.Floor(v.x), 0, Mathf.Floor(v.z));
+    }
+
     public Vector3? GetMouseToTerrain()
     {
         Vector2 mousePosition = Mouse.current.position.ReadValue();
@@ -122,59 +209,6 @@ public class PlatformManager : MonoBehaviour
         {
             return null;
         }
-    }
-
-
-    public void AddItemToGrid(Vector3 pos, ItemParent itemParent)
-    {
-        if (itemParent.GetItemData().IsPath)
-        {
-            ItemParent maybePath = PathMap.GetItemAtLocation(pos);
-            if (maybePath != null)
-            {
-                maybePath.DeleteFromGarden();
-            }
-
-            PathMap.AddItemToGrid(pos, itemParent);
-        }
-
-        // If placing water, remove any objects blocking it
-        if (itemParent.GetItemData().IsWater)
-        {
-            ItemParent maybeItem = ItemMap.GetItemAtLocation(pos);
-            if (maybeItem != null)
-            {
-                maybeItem.DeleteFromGarden();
-            }
-        }
-
-        if (!itemParent.GetItemData().IsFence && (!itemParent.GetItemData().IsPath || itemParent.GetItemData().IsWater))
-        {
-            ItemMap.AddItemToGrid(pos, itemParent);
-        }
-
-        if (itemParent.GetItemData().IsFence)
-        {
-            FenceMap.AddItemToGrid(pos, itemParent);
-        }
-    }
-
-    // Does not delete GameObject, just removes it from the grid
-    public void RemoveItemFromGrid(ItemParent itemParent)
-    {
-        if (itemParent.GetItemData().IsPath)
-        {
-            PathMap.RemoveItemFromGrid(itemParent);
-        }
-        if (!itemParent.GetItemData().IsPath || itemParent.GetItemData().IsWater)
-        {
-            ItemMap.RemoveItemFromGrid(itemParent);
-        }
-    }
-
-    public void RemoveFromItemsPathArea(Vector2 startCell, Vector2 endCell)
-    {
-        PathMap.DeleteAllFromSelection(startCell, endCell);
     }
 
     public bool IsPointOnTerrain(Vector3 position)

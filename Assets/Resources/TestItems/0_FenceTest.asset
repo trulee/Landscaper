@@ -18,13 +18,11 @@ MonoBehaviour:
   LengthZ: 1
   ItemPrefab: {fileID: 3501550198766320480, guid: f3c539db3c8154310b182a4326dadfa5, type: 3}
   Sprite: {fileID: 21300000, guid: 8ab3592e8ce674494be8307d573904ba, type: 3}
-  mesh: {fileID: 0}
+  mesh: {fileID: 4596239184023814631, guid: 46a4562d077f847bb9f89a14f0da3f65, type: 3}
   Materials:
-  - {fileID: 2100000, guid: 48a9b1f312790460d82d872ff55e8dbf, type: 2}
+  - {fileID: 2100000, guid: 115ef198e37744f39a66c812837198d2, type: 2}
   CanOverlap: 0
   IsArch: 0
-  IsPath: 0
-  IsWater: 0
-  IsFence: 1
+  Category: 4
   SafeClimates: 
   Styles: 

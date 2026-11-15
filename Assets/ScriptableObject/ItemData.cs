@@ -12,11 +12,9 @@ public class ItemData : ScriptableObject
     public Sprite Sprite;
     public Mesh mesh; // The actual item mesh
     public List<Material> Materials;
-    public bool CanOverlap; // true if this object can share grid space with other items.
+    public bool CanOverlap; // true if this object can share grid space with other items. Doesn't get added to grid
     public bool IsArch; // Arches only occupy their first and last square 
-    public bool IsPath;
-    public bool IsWater;
-    public bool IsFence;
+    public ItemCategory Category; // The type of item this is
     public List<Climate> SafeClimates;
     public List<Style> Styles;
 
@@ -49,4 +47,25 @@ public class ItemData : ScriptableObject
     {
         return SafeClimates.Contains(c);
     }
+
+    public bool IsItem()
+    {
+        return Category == ItemCategory.Plant || Category == ItemCategory.Decor;
+    }
+
+    public bool IsFloor()
+    {
+        return Category == ItemCategory.Path || Category == ItemCategory.Water;
+    }
+
+    public bool IsWall()
+    {
+        return Category == ItemCategory.Wall;
+    }
+
+    public bool IsWater()
+    {
+        return Category == ItemCategory.Water;
+    }
+
 }

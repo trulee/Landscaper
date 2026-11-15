@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 397615210177355069, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 473553838529532783, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: colliderMesh
       value: 
@@ -19,6 +23,10 @@ PrefabInstance:
     - target: {fileID: 2860458753518637772, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4680309671896680973, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4680309671896680973, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_IsActive
@@ -72,6 +80,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5936932771147354699, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6426610601919596785, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -95,6 +107,10 @@ PrefabInstance:
     - target: {fileID: 7345242611765724371, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_Name
       value: Path Prefab Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345242611765724371, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7962421177067128660, guid: fcb926fddeaf447e9a984c6777b37d84, type: 3}
       propertyPath: m_Mesh

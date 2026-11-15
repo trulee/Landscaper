@@ -1,25 +1,31 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
-using UnityEngine.AI;
-using System.Linq;
-using System.Collections.Generic;
+using UnityEngine.InputSystem;
+
 
 // Listener and manager for placing items/buildings in the scene
 public class PlacementManager : MonoBehaviour
 {
     public static PlacementManager Instance { get; private set; }
 
-    public bool IsActive = false;
-    private ItemData _selectedData;
-    private GameObject _currentPreviewObject;
+    // private ItemData _selectedData;
     [SerializeField] private LayerMask layerMask; // Terrain. Use to find the point on the terrain that the mouse is pointing to.
     [SerializeField] private LayerMask _placementBlockers; // Layers that block placement (water etc.)
 
+    [Header("Containers")]
     [SerializeField] private GameObject _itemContainer;
     [SerializeField] private GameObject _pathContainer;
-    [SerializeField] private PathPlacementManager _pathPlacementManager;
-    [SerializeField] public FencePlacementManager _fencePlacementManager;
+    [SerializeField] private GameObject _fenceContainer;
+
+    [Header("Modes")]
+    public PlacementMode _currentMode = PlacementMode.None;
+    private PathPlacementManager _pathPlacementManager;
+    private FencePlacementManager _fencePlacementManager;
+    private ItemPlacementManager _itemPlacementManager;
+
+    [SerializeField] private GameObject _vertexSelectHighlight;
+    [SerializeField] private GameObject _cellSelectHighlight;
+
 
     public Grid _grid;
 
@@ -34,162 +40,122 @@ public class PlacementManager : MonoBehaviour
         Instance = this;
     }
 
+    void Start()
+    {
+        _itemPlacementManager = new();
+        _fencePlacementManager = new(_vertexSelectHighlight);
+        _pathPlacementManager = new(_cellSelectHighlight);
+    }
     public void StartPlacementMode(
         ItemData selectedData)
     {
-        _selectedData = selectedData;
-        CreatePreviewItem();
-        IsActive = true;
+        if (selectedData.IsWall())
+        {
+            _currentMode = PlacementMode.Fence;
+            _fencePlacementManager.StartSelectionMode(selectedData);
+        }
+        else if (selectedData.IsFloor() || selectedData.IsWater())
+        {
+            _currentMode = PlacementMode.Path;
+            _pathPlacementManager.StartSelectionMode(selectedData);
+        }
+        else
+        {
+            _currentMode = PlacementMode.Item;
+            _itemPlacementManager.StartPlacementMode(selectedData);
+        }
+
         UIManager.Instance.HideCatalog();
     }
 
+    public void StartPathDeletion()
+    {
+        EndPlacementMode();
+        _currentMode = PlacementMode.Path;
+        _pathPlacementManager.StartSelectionMode(null);
+
+        UIManager.Instance.HideCatalog();
+    }
+
+    public void StartFenceDeletion()
+    {
+        EndPlacementMode();
+        _currentMode = PlacementMode.Fence;
+        _fencePlacementManager.StartSelectionMode(null);
+
+        UIManager.Instance.HideCatalog();
+    }
+
+    // Used for moving an existing item
     public void StartPlacementMode(ItemParent item)
     {
-        _selectedData = item.GetItemData();
-        _currentPreviewObject = item.gameObject;
-        IsActive = true;
+        _itemPlacementManager.StartMoveItemMode(item);
+        _currentMode = PlacementMode.Item;
         UIManager.Instance.HideCatalog();
     }
 
     public void CancelPlacementMode()
     {
-        if (_currentPreviewObject != null)
-        {
-            Destroy(_currentPreviewObject);
-        }
-
-        StartCoroutine(EndPlacementMode());
+        StartCoroutine(EndPlacementModeWithDelay());
     }
 
-    private System.Collections.IEnumerator EndPlacementMode()
+    // End placement mode on a delay so that clicking to place doesn't also trigger clicking to select at the exact same time
+    private System.Collections.IEnumerator EndPlacementModeWithDelay()
     {
         yield return null; // Waits exactly 1 frame
-        IsActive = false;
+        EndPlacementMode();
     }
 
-    // Helper that ALL item instantiation should go through.
+    private void EndPlacementMode()
+    {
+        _currentMode = PlacementMode.None;
+        _itemPlacementManager.ResetState();
+        _fencePlacementManager.ResetState();
+        _pathPlacementManager.ResetState();
+    }
+
+    // Helper that ALL item item creation should go through.
     public ItemParent CreateNewObject(ItemData itemData)
     {
-        GameObject obj = Instantiate(itemData.ItemPrefab, Vector3.down * 50, Quaternion.identity, itemData.IsPath ? _pathContainer.transform : _itemContainer.transform);
+        GameObject obj = Instantiate(itemData.ItemPrefab, Vector3.down * 50, Quaternion.identity, itemData.IsFloor() ? _pathContainer.transform : _itemContainer.transform);
         ItemParent itemParent = obj.GetComponent<ItemParent>();
         itemParent.Init(itemData);
 
         return itemParent;
     }
-    private void CreatePreviewItem()
-    {
-        // Create preview object
 
-        _currentPreviewObject = CreateNewObject(_selectedData).gameObject;
-        // List<NavMeshObstacle> nmChildren = _currentPreviewObject.GetComponentsInChildren<NavMeshObstacle>().ToList();
-        // List<Renderer> renderers = _currentPreviewObject.GetComponentsInChildren<Renderer>().ToList();
-        // foreach (NavMeshObstacle child in nmChildren)
-        // {
-        //     child.enabled = false;
-        // }
-        // foreach (Renderer r in renderers)
-        // {
-        //     r.material = _previewMaterial;
-        // }
+    public bool IsActive()
+    {
+        return _currentMode != PlacementMode.None;
     }
 
-    private bool IsPlacementValid(Vector3 position)
-    {
-        return PlatformManager.Instance.IsPositionAvailable(position, _currentPreviewObject.GetComponent<ItemParent>());
-
-    }
-
-    private void UpdatePreviewMaterial(bool isValid)
-    {
-        _currentPreviewObject.GetComponent<ItemParent>().SetFootprintMaterial(isValid);
-        // if (_currentPlacementValid == isValid) return;
-        // _currentPlacementValid = isValid;
-        // Material materialToUse = isValid ? _previewMaterial : _previewMaterialInvalid;
-        // List<Renderer> renderers = _currentPreviewObject.GetComponentsInChildren<Renderer>().ToList();
-        // foreach (Renderer r in renderers)
-        // {
-        //     r.material = materialToUse;
-        // }
-    }
 
     void Update()
     {
         // Let the player select where on the terrain the new object will go by showing where the mouse is in the world and allowing them to click to place it. Only do this if we're in placement mode.
-        if (IsActive && !EventSystem.current.IsPointerOverGameObject())
+        if (IsActive() && !EventSystem.current.IsPointerOverGameObject())
         {
-            // Get mouse coordinates in world
-            Vector3? maybeGridPoint = PlatformManager.Instance.GetMouseToTerrainGridCenter();
-            if (maybeGridPoint != null)
+            switch (_currentMode)
             {
-                Vector3 gridPoint = (Vector3)maybeGridPoint;
-                // Move the preview object to the hit point
-                bool isValid = false;
-                if (_currentPreviewObject != null)
-                {
-                    _currentPreviewObject.transform.position = gridPoint;
-                    isValid = IsPlacementValid(gridPoint);
-                    UpdatePreviewMaterial(isValid);
-                }
+                case PlacementMode.Item:
+                    _itemPlacementManager.UpdateImpl();
+                    break;
+                case PlacementMode.Path:
+                    _pathPlacementManager.UpdateImpl();
+                    break;
+                case PlacementMode.Fence:
+                    _fencePlacementManager.UpdateImpl();
+                    break;
+                case PlacementMode.None:
+                    Debug.LogError("This should never happen. PlacementMode is none but its Update() is running.");
+                    break;
+            }
 
-                // Rotate object with <> brackets keys
-                // if (Keyboard.current.periodKey.wasPressedThisFrame)
-                // {
-                //     if (_currentPreviewObject != null)
-                //     {
-                //         _currentPreviewObject.transform.Rotate(Vector3.up, -_rotation_speed);
-                //     }
-                // }
-                // if (Keyboard.current.commaKey.wasPressedThisFrame)
-                // {
-                //     if (_currentPreviewObject != null)
-                //     {
-                //         _currentPreviewObject.transform.Rotate(Vector3.up, _rotation_speed);
-                //     }
-                // }
-
-
-                // If the player right clicks, cancel placement mode
-                if (Mouse.current.rightButton.wasPressedThisFrame)
-                {
-                    CancelPlacementMode();
-                }
-
-                // If the player clicks, finalize placement (only if valid)
-                if (Mouse.current.leftButton.wasPressedThisFrame)
-                {
-                    if (_selectedData.IsPath)
-                    {
-                        Debug.Log("Setting first tile");
-                        StartCoroutine(EndPlacementMode());
-                        _pathPlacementManager.StartPlacementMode(_currentPreviewObject, _selectedData, gridPoint);
-                        return;
-                    }
-                    if (isValid)
-                    {
-                        if (Keyboard.current.shiftKey.isPressed)
-                        {
-                            PlacementPostProcessing(_currentPreviewObject);
-                            float rotation = _currentPreviewObject.GetComponent<ItemParent>().GetRotation();
-                            // Create another item when shift is being held
-                            CreatePreviewItem();
-                            // Set to match rotation
-                            _currentPreviewObject.GetComponent<ItemParent>().SetRotation(rotation);
-                        }
-                        else
-                        {
-                            StartCoroutine(EndPlacementMode());
-                            PlacementPostProcessing(_currentPreviewObject);
-                        }
-                    }
-                }
+            if (Mouse.current.rightButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
+            {
+                CancelPlacementMode();
             }
         }
-    }
-
-    private void PlacementPostProcessing(GameObject placedObject)
-    {
-        ItemParent placedItemParent = placedObject.GetComponent<ItemParent>();
-        placedItemParent.OnSetPlacement();
     }
 
     public GameObject GetItemContainer()
@@ -200,5 +166,10 @@ public class PlacementManager : MonoBehaviour
     public GameObject GetPathContainer()
     {
         return _pathContainer;
+    }
+
+    public GameObject GetFenceContainer()
+    {
+        return _fenceContainer;
     }
 }

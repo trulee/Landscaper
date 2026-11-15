@@ -18,32 +18,6 @@ public class TerrainClickHandler : MonoBehaviour, IClickable
         if (_selectedItemMenu.DeselectCurrentItem())
         { _selectedItemMenu.Hide(); }
 
-        if (IsPathDeletionStarting)
-        {
-            IsPathDeletionStarting = false;
-            pathPlacementManager.StartDeletionMode(_deletionHighlightObject.transform.position);
-        }
-    }
-
-    public void StartPathDeletion()
-    {
-        IsPathDeletionStarting = true;
-        _deletionHighlightObject.SetActive(true);
-    }
-
-    void Update()
-    {
-        if (IsPathDeletionStarting)
-        {
-            Vector2 mousePosition = Mouse.current.position.ReadValue();
-            Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-            Vector3 offsetFromCenter = new(0, _grid.cellSize.y / 2f, 0);
-            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
-            {
-                _deletionHighlightObject.transform.position = _grid.GetCellCenterWorld(_grid.WorldToCell(hit.point)) - offsetFromCenter + new Vector3(0, 0.001f, 0);
-
-            }
-        }
     }
 
 }

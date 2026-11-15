@@ -23,8 +23,6 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 0ccd5f39b56f6438ca8246678ca9cebb, type: 2}
   CanOverlap: 0
   IsArch: 0
-  IsPath: 0
-  IsWater: 0
-  IsFence: 0
+  Category: 1
   SafeClimates: 
   Styles: 

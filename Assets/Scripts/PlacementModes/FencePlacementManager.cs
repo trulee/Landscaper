@@ -3,38 +3,50 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class FencePlacementManager : MonoBehaviour
+public class FencePlacementManager
 {
-    [SerializeField] private GameObject VertexSelectHighlight;
+    private GameObject _vertexSelectHighlight;
+    // cell vertices (whole numbers)
     public Vector3 _startPoint;
     public Vector3 _endPoint;
-    public bool IsPointSelection = false; // Choosing the point to start placement or deletion
     public bool IsPlacementPending = false;
     public bool IsDeletionPending = false;
     public bool IsPlacementActive = false; // Placing fences from startPoint to EndPoint
     public bool IsDeletionActive = false; // Deleting fences from startPoint to End Point
     public ItemData _currentItemData;
 
-    [SerializeField] private GameObject _fenceContainer;
-    private List<GameObject> _previewObjects = new();
+    private List<ItemParent> _previewObjects = new();
 
     private Quaternion HorizontalAngle = Quaternion.identity;
     private Quaternion VerticalAngle = Quaternion.Euler(new Vector3(0, -90, 0));
 
+    public FencePlacementManager(GameObject vertexSelectHighlight)
+    {
+        _vertexSelectHighlight = vertexSelectHighlight;
+    }
+
     public void StartSelectionMode(ItemData itemData)
     {
-        IsPointSelection = true;
+        _currentItemData = itemData;
+
         IsPlacementActive = false;
         IsDeletionActive = false;
-        _currentItemData = itemData;
         _previewObjects.Clear();
 
-        VertexSelectHighlight.SetActive(true);
+        _vertexSelectHighlight.SetActive(true);
+
+        if (itemData == null)
+        {
+            SetDeletionPending();
+        }
+        else
+        {
+            SetPlacementPending();
+        }
     }
 
     public void StartPlacementMode()
     {
-        IsPointSelection = false;
         IsPlacementActive = true;
         IsDeletionActive = false;
 
@@ -46,7 +58,6 @@ public class FencePlacementManager : MonoBehaviour
 
     public void StartDeletionMode()
     {
-        IsPointSelection = false;
         IsPlacementActive = false;
         IsDeletionActive = true;
 
@@ -67,33 +78,25 @@ public class FencePlacementManager : MonoBehaviour
         IsDeletionPending = true;
     }
 
-    public void CancelPlacementMode()
+    public void ResetState()
     {
-        IsPointSelection = false;
         IsPlacementActive = false;
         IsDeletionActive = false;
 
         IsPlacementPending = false;
         IsDeletionPending = false;
 
-        VertexSelectHighlight.SetActive(false);
-
+        _vertexSelectHighlight.SetActive(false);
     }
 
-    private System.Collections.IEnumerator EndPlacementMode()
+    public void UpdateImpl()
     {
-        yield return null; // Waits exactly 1 frame
-        CancelPlacementMode();
-    }
-
-    void Update()
-    {
-        if (IsPointSelection)
+        if (IsPlacementPending || IsDeletionPending)
         {
             Vector3? point = MouseToGridPoint();
             if (point != null)
             {
-                VertexSelectHighlight.transform.position = point.Value;
+                _vertexSelectHighlight.transform.position = point.Value;
                 _startPoint = point.Value;
             }
 
@@ -110,7 +113,7 @@ public class FencePlacementManager : MonoBehaviour
                 else
                 {
                     Debug.LogError("Umm something went wrong");
-                    StartCoroutine(EndPlacementMode());
+                    PlacementManager.Instance.CancelPlacementMode();
                 }
             }
         }
@@ -119,7 +122,7 @@ public class FencePlacementManager : MonoBehaviour
             Vector3? point = GetEndPoint();
             if (point != null)
             {
-                VertexSelectHighlight.transform.position = point.Value;
+                _vertexSelectHighlight.transform.position = point.Value;
                 _endPoint = point.Value;
                 if (IsPlacementActive)
                 {
@@ -141,11 +144,6 @@ public class FencePlacementManager : MonoBehaviour
             {
                 FinishDeletion();
             }
-        }
-
-        if (Mouse.current.rightButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
-        {
-            StartCoroutine(EndPlacementMode());
         }
     }
 
@@ -174,7 +172,7 @@ public class FencePlacementManager : MonoBehaviour
         {
             for (int z = minZ; z <= maxZ; z++)
             {
-                _previewObjects[index].SetActive(true);
+                _previewObjects[index].gameObject.SetActive(true);
 
                 _previewObjects[index].transform.position = new Vector3(x, 0, z);
                 _previewObjects[index].transform.localRotation = _startPoint.x == _endPoint.x ? VerticalAngle : HorizontalAngle;
@@ -186,22 +184,27 @@ public class FencePlacementManager : MonoBehaviour
         // Deactivate any leftover preview tiles.
         for (int i = index; i < _previewObjects.Count; i++)
         {
-            _previewObjects[i].SetActive(false);
+            _previewObjects[i].gameObject.SetActive(false);
         }
     }
 
     private void UpdateDeletionPreview()
     {
-
+        // todo idk
     }
 
     private void FinishSelection()
     {
-        foreach (var fence in _previewObjects)
+        foreach (ItemParent fence in _previewObjects)
         {
-            if (!fence.activeSelf)
+            // Todo save fence to grid here
+            if (fence.gameObject.activeSelf)
             {
-                Destroy(fence);
+                PlatformManager.Instance.AddItemToGrid(fence.transform.position, fence);
+            }
+            else
+            {
+                Object.Destroy(fence.gameObject);
             }
         }
 
@@ -212,11 +215,13 @@ public class FencePlacementManager : MonoBehaviour
 
     private void FinishDeletion()
     {
-
+        Debug.Log("Deletion!");
+        PlatformManager.Instance.RemoveFence(_startPoint, _endPoint);
+        StartSelectionMode(null);
     }
 
 
-    // Round to the corners of the grid
+    // Get mouse position to nearest grid vertex
     private Vector3? MouseToGridPoint()
     {
         Vector3? hitPoint = PlatformManager.Instance.GetMouseToTerrain();
@@ -245,7 +250,6 @@ public class FencePlacementManager : MonoBehaviour
             {
                 return new(_startPoint.x, 0, mouseZ);
             }
-
         }
         else
         {
@@ -253,12 +257,13 @@ public class FencePlacementManager : MonoBehaviour
         }
     }
 
+    // TODO consolidate with PlacementManager
     private void CreatePreviewItem()
     {
-        GameObject obj = Instantiate(_currentItemData.ItemPrefab, Vector3.down * 50, Quaternion.identity, _fenceContainer.transform);
-        // ItemParent itemParent = obj.GetComponent<ItemParent>();
-        // itemParent.Init(_currentItemData);
-        _previewObjects.Add(obj);
+        GameObject obj = Object.Instantiate(_currentItemData.ItemPrefab, Vector3.down * 50, Quaternion.identity, PlacementManager.Instance.GetFenceContainer().transform);
+        ItemParent itemParent = obj.GetComponent<ItemParent>();
+        itemParent.Init(_currentItemData);
+        _previewObjects.Add(itemParent);
     }
 
     private void UpdateFencePreviewCount(int total)
