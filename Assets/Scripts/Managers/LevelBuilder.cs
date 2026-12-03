@@ -9,7 +9,7 @@ public class LevelBuilder : MonoBehaviour
     [SerializeField] private GameObject _itemContainer;
     [SerializeField] private LightController _lightController;
     [SerializeField] private SelectedItemMenu _selectedItemMenu;
-    public ItemDatabase _itemDatabase;
+    public ItemDatabase _itemDatabase; // Should this be stored here?
 
     void Start()
     {
@@ -66,6 +66,7 @@ public class LevelBuilder : MonoBehaviour
 
         _levelData.Items = GetAllItems(PlacementManager.Instance.GetItemContainer());
         _levelData.Paths = GetAllItems(PlacementManager.Instance.GetPathContainer());
+        _levelData.Walls = GetAllItems(PlacementManager.Instance.GetFenceContainer());
 
         _levelData.levelSettings.GridOn = PlatformManager.Instance.IsGridOn();
         _levelData.levelSettings.LightStyleIndex = _lightController.CurrentStateIndex;
@@ -73,6 +74,7 @@ public class LevelBuilder : MonoBehaviour
 
     private void LoadSavedItems()
     {
+        // removed .Concat(_levelData.Walls)
         foreach (ItemSaveData saveData in _levelData.Items.Concat(_levelData.Paths))
         {
             ItemData itemData = _itemDatabase.GetItemFromID(saveData.ItemID);

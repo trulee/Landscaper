@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d90e04bbf8e044c57ac33b2c3d947fd8, type: 3}
   m_Name: LevelData 2
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  CustomName: 
+  CustomName: Level 2
   LengthX: 10
   LengthZ: 10
   LevelCount: 2
@@ -20,5 +20,7 @@ MonoBehaviour:
     GridOn: 1
     LightStyleIndex: 0
   Items: []
+  Paths: []
+  Walls: []
   LevelClimate: 0
   LevelStyles: 01000000

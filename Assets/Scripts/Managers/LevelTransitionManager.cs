@@ -9,7 +9,7 @@ public class LevelTransitionManager : MonoBehaviour
     public static LevelTransitionManager Instance { get; private set; }
 
     public LevelMode LevelMode { get; private set; }
-    public LevelData LevelData;
+    public LevelData LevelData; // Set right before loading a new game scene. The scene is then set up based on this data
     public List<LevelData> SavedCreations;
 
     private void Awake()

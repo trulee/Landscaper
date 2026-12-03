@@ -12,6 +12,7 @@ public class LevelData : ScriptableObject
     public LevelSettingData levelSettings; // saved settings from if the level was completed before 
     public List<ItemSaveData> Items;
     public List<ItemSaveData> Paths;
+    public List<ItemSaveData> Walls;
     public Climate LevelClimate;
     public List<Style> LevelStyles;
     // public List<LevelGoalBase> Goals;
@@ -23,6 +24,7 @@ public class LevelData : ScriptableObject
         LevelCount = 0;
         Items = new();
         Paths = new();
+        Walls = new();
         // Goals = new();
         CustomName = "";
         levelSettings = new LevelSettingData();
@@ -36,6 +38,8 @@ public class LevelData : ScriptableObject
         LevelCount = levelCount;
         Items = new();
         Paths = new();
+        Walls = new();
+
         // Goals = new();
         CustomName = "";
         levelSettings = new LevelSettingData();
@@ -56,6 +60,7 @@ public class LevelData : ScriptableObject
 
         copy.Items = new();
         copy.Paths = new();
+        Walls = new();
 
         return copy;
     }
